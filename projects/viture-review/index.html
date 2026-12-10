@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转正答辩 · 赵子锐</title>
+<style>
+@font-face{font-family:PF;src:url(media/fonts/PingFangSC-Regular.woff2);font-weight:400}
+@font-face{font-family:PF;src:url(media/fonts/PingFangSC-Medium.woff2);font-weight:600}
+@font-face{font-family:PF;src:url(media/fonts/PingFangSC-Light.woff2);font-weight:300}
+@font-face{font-family:SF;src:url(media/fonts/SF-Pro-Display-Light.woff2)}
+@font-face{font-family:NS;src:url('media/fonts/NotoSansSC-Regular.woff2');font-weight:400}
+@font-face{font-family:NS;src:url('media/fonts/NotoSansSC-Medium.woff2');font-weight:500}
+@font-face{font-family:NS;src:url('media/fonts/NotoSansSC-SemiBold.woff2');font-weight:600}
+@font-face{font-family:NS;src:url('media/fonts/NotoSansSC-Bold.woff2');font-weight:700}
+:root{
+  --bg:#0a0c0f; --panel:#0e1115; --line:#1a2028;
+  --ink:#eef1f4; --mute:#8b95a3; --dim:#77828f;
+  --judge:#7cc4ff; --speed:#ffb547; --measure:#6ee7b7; --team:#c4a1ff;
+  --acc:#ffb547;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--ink);font-family:NS,PF,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:var(--bg);padding:96px 120px 90px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.slide.on:not(.sect){animation:pg-in .6s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes pg-in{from{opacity:0;transform:translateY(16px)}}
+.fr{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.fr.vis{opacity:1;transform:none;pointer-events:auto}
+.fr.fro{transform:none}
+[data-nobar] .vprog,[data-nobar] .vpause{display:none!important}
+.sect{background:#000;align-items:center;justify-content:center}
+.sect .xt{display:flex;align-items:center;gap:48px}
+.sect .xt img{height:34px;display:block}
+.sect .xt svg{width:15px;height:15px;stroke:rgba(255,255,255,.5);stroke-width:1.4}
+.sect .pn{font:300 34px Bahnschrift,"Segoe UI Light",sans-serif;letter-spacing:.34em;color:rgba(255,255,255,.7);filter:blur(.35px);text-shadow:0 0 12px rgba(255,255,255,.22);white-space:nowrap}
+.sect .pn b{font-weight:300;letter-spacing:.52em;margin-left:.3em;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(160,195,255,.4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sect .sub{position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:20px;letter-spacing:.2em;color:var(--dim)}
+.sect .xt img{position:relative;z-index:1}
+.sect.on .xt img{animation:sect-in .8s ease both}
+.sect.on .xt svg{animation:sect-in .5s .45s ease both}
+.sect.on .pn{animation:sect-in .85s .65s ease both}
+.sect.on .sub{animation:sect-in .7s 1.3s ease both}
+@keyframes sect-in{from{opacity:0}}
+.sect::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.num{position:absolute;right:120px;bottom:44px;color:var(--dim);font-size:24px;font-family:SF,PF}
+.site{position:absolute;right:190px;bottom:42px;font-size:20px;color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px;transition:color .2s,border-color .2s}
+.site:hover{color:var(--ink);border-color:var(--ink)}
+.logo{position:absolute;right:120px;top:102px;height:22px;opacity:.55}
+.tags{position:absolute;right:190px;bottom:40px;display:flex;gap:12px}
+.tag{font-size:20px;padding:6px 16px;border-radius:999px;border:1.5px solid currentColor;font-weight:600}
+.t-judge{color:var(--judge)} .t-speed{color:var(--speed)} .t-measure{color:var(--measure)} .t-team{color:var(--team)}
+.kicker{font-size:20px;color:var(--dim);letter-spacing:.08em;margin-bottom:16px}
+h1{font-size:72px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:60px;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.arc{font-size:28px;color:var(--mute);margin-bottom:40px}
+.arc b{color:var(--ink);font-weight:600}
+.arc i{font-style:normal;color:var(--dim);margin:0 10px}
+.row{display:flex;gap:56px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;min-width:0}
+.media{border-radius:20px;overflow:hidden;background:#000;position:relative}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.contain video,.media.contain img{object-fit:contain}
+.vprog{position:absolute;left:0;right:0;bottom:0;height:22px;cursor:pointer;z-index:3;touch-action:none}
+.vprog::before{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.16);transition:height .12s}
+.vprog:hover::before,.vprog:hover i{height:12px}
+.vprog i{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--acc,#5ec5a8);transition:height .12s}
+.vpause{display:none;position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.55);pointer-events:none;z-index:3}
+.vpause::before{content:'';position:absolute;left:25px;top:22px;width:22px;height:28px;border-left:7px solid #fff;border-right:7px solid #fff;box-sizing:border-box}
+.vpaused>.vpause{display:block}
+.vfull{position:absolute;left:14px;top:14px;z-index:4;font-size:20px;color:#fff;background:rgba(18,21,27,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;pointer-events:none}
+video[data-full]{cursor:zoom-in!important}
+#lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+#lb.on{display:flex;opacity:1}
+#lb video{width:min(92vw,163.5vh);max-height:92vh;border-radius:12px;background:#000}
+#lb .x{position:absolute;right:28px;top:20px;font-size:20px;color:rgba(255,255,255,.7)}
+
+.cap{position:absolute;left:16px;bottom:14px;font-size:20px;color:#fff;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:12px}
+/* timeline steps */
+.steps{display:flex;flex-direction:column;gap:24px}
+.step{display:grid;grid-template-columns:128px 1fr;gap:24px}
+.step .d{font-family:SF,PF;font-size:24px;color:var(--acc);padding-top:3px}
+.step .w{font-size:28px;line-height:1.4}
+.step .f{font-size:20px;color:var(--mute);margin-top:4px;line-height:1.4}
+.big{font-family:SF,PF;font-weight:300}
+.judge{margin-top:auto;padding:22px 26px;border-radius:20px;background:var(--panel);font-size:24px;line-height:1.5}
+.judge b{color:var(--judge)}
+.tl{display:grid;grid-template-columns:1.6fr 1.2fr 1fr 1fr;gap:32px;margin-top:24px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+.tp{padding-top:22px;position:relative;min-width:0}
+.tp::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tp .d{font-family:SF,PF;font-size:24px;color:var(--acc);display:flex;align-items:center;gap:10px}
+.tp .d img{width:34px;height:34px;border-radius:12px}
+.tp .w{font-size:24px;line-height:1.4;margin-top:8px}
+.tp .f{font-size:20px;color:var(--mute);margin-top:6px;line-height:1.4}
+.tp-hp{display:flex;gap:16px}
+.tp-hp .hpv{flex:none;width:225px;height:210px;border-radius:20px;overflow:hidden;background:#000}
+.tp-hp .hpv video{width:100%;height:100%;object-fit:cover;display:block}
+.stat{display:flex;flex-direction:column}
+.stat .v{font-family:SF,PF;font-size:88px;line-height:1;font-weight:300;letter-spacing:-.02em}
+.stat .l{font-size:24px;color:var(--mute);margin-top:10px}
+.rstat{display:flex;gap:0;margin-top:32px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rstat .stat{flex:1;padding-left:34px;border-left:1px solid var(--line)}
+.rstat .stat:first-child{padding-left:0;border-left:0}
+.rstat .stat .v{font-size:60px}
+.rstat .stat .v em{font-style:normal;font-size:34px;margin-left:8px;color:var(--mute)}
+.rstat .stat .l{font-size:24px;margin-top:12px}
+.retro .row{margin-top:var(--rm,44px)!important}
+.retro .sec{margin-bottom:32px}
+.retro ul.l{gap:var(--rg,30px)}
+.retro ul.l li{font-size:var(--rf,30px)}
+.retro ul.l li small{font-size:24px}
+
+.src{font-size:20px;color:var(--dim)}
+/* map */
+.map{position:relative;height:596px;margin-top:10px;flex:none}
+.map .lane{position:absolute;left:220px;right:0;border-top:1px dashed var(--line)}
+.map .lname{position:absolute;left:0;width:200px;font-size:24px;color:var(--mute)}
+.map .month{position:absolute;top:0;font-size:20px;color:var(--dim);font-family:SF,PF}
+.bar{position:absolute;height:34px;border-radius:20px;display:flex;align-items:center;white-space:nowrap;font-size:20px;padding:0 14px;color:#0a0c0f;font-weight:600}
+.bar span{font-weight:400;opacity:.75;margin-left:8px}
+.slide.on .bar:not(.fr),.slide.on .bar.fr.vis{animation:bar-in .9s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--l,0) * 9ms + .15s)}
+@keyframes bar-in{from{clip-path:inset(0 100% 0 0 round 21px)}to{clip-path:inset(0 0 0 0 round 21px)}}
+.bar.big3{height:41px;border-radius:20px;font-size:24px}
+.b-prod{background:var(--acc)} .b-other{background:#9fb3c8} .b-game{background:#396d70;color:#e3f3ee;border:1px solid #70a49a}
+/* grids */
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;flex:1}
+.card{background:var(--panel);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .m{height:230px;background:#000}
+.grid7 .card .m{height:196px}
+.card .m video,.card .m img{width:100%;height:100%;object-fit:cover}
+.card .t{padding:16px 20px 18px}
+.card .t h4{font-size:28px;font-weight:600}
+.card .t p{font-size:20px;color:var(--mute);margin-top:6px;line-height:1.4}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:24px;flex:1;min-height:0;margin-bottom:32px}
+.gcell{min-height:0;position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.gcell video,.gcell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcell .lab{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:24px;font-weight:600}
+.gcell .lab small{display:block;font-size:20px;font-weight:400;color:#c9d1da;margin-top:2px}
+.gplay{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:24px 40px;flex:1;min-height:0;margin-top:16px;margin-bottom:32px}
+.gp{display:flex;gap:24px;min-height:0;align-items:center}
+.gp .v{position:relative;height:100%;aspect-ratio:16/9;flex:none;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.gp .v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gp .tx{flex:1;min-width:0}
+.gp .t{font-size:28px;font-weight:600;line-height:1.25}
+.gp .t small{display:block;font-size:24px;font-weight:400;color:var(--mute);margin-top:6px}
+.gp p{font-size:24px;line-height:1.4;color:#c9d1da;margin-top:16px}
+.missing{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:24px;border:2px dashed var(--line)}
+table.t{border-collapse:collapse;width:100%;font-size:28px}
+table.t td,table.t th{padding:24px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4}
+table.t th{color:var(--mute);font-weight:400;font-size:20px}
+.pill{display:inline-block;font-size:20px;margin-top:6px;padding:2px 10px;border-radius:12px;background:#1d242c;color:var(--mute)}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:32px}
+ul.l li{font-size:34px;line-height:1.4;padding-left:34px;position:relative}
+ul.l li::before{content:"";position:absolute;left:0;top:17px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+ul.l li small{display:block;font-size:24px;color:var(--mute);margin-top:6px}
+.fill{justify-content:center}
+.sec{font-size:34px;margin-bottom:32px;font-weight:600}
+.todo{outline:2px dashed #ff6b6b;outline-offset:3px}
+/* process pages */
+.eps{display:flex;flex-direction:column}
+.ep{display:grid;grid-template-columns:96px 1fr 1.25fr 1.1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.ep.h{padding:0 0 8px;font-size:20px;color:var(--dim)}
+.p17 .ep{padding:15px 0;grid-template-columns:96px 1fr 1.5fr 1.1fr}
+.p17 .ep.h{padding:0 0 6px}
+.p21 .ep{grid-template-columns:1fr 1.75fr .95fr;padding:44px 0}
+.p21 .ep .q{font-size:28px}
+.p21 .ep .a,.p21 .ep .r{font-size:24px}
+.p21 .ep.h{padding:0 0 8px}
+.ep .d{font-family:SF,PF;font-size:24px;color:var(--acc);padding-top:2px}
+.ep .q{font-size:24px;line-height:1.4;font-weight:600}
+.ep .a{font-size:20px;line-height:1.5;color:#c3cbd5}
+.ep .r{font-size:20px;line-height:1.5}
+.ep .r b{color:var(--acc);font-weight:600}
+.flow{display:flex;gap:16px;align-items:stretch}
+.flow .s{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px}
+.flow .s h5{font-size:28px;font-weight:600;margin-bottom:8px}
+.flow .s p{font-size:20px;color:var(--mute);line-height:1.5}
+.flow .ar{align-self:center;color:var(--dim);font-size:34px}
+.quote{font-family:Consolas,PF,monospace;font-size:20px;line-height:1.5;background:#0f1317;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;color:#c3cbd5}
+.mini{border-collapse:collapse;width:100%;font-size:20px}
+.mini td,.mini th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.mini th{color:var(--mute);font-weight:400}
+.others>div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.others>div span{font-size:20px}
+.rm{display:grid;grid-template-columns:150px repeat(4,1fr);gap:6px 10px;margin-top:24px}
+.rmh{font-size:28px;font-weight:600;padding:10px 16px 12px;border-radius:14px 14px 0 0}
+.rmh span{display:block;font-size:20px;font-weight:400;color:var(--dim)}
+.rmh.now{background:#14202c}.rmh.now span{color:var(--judge)}
+.rml{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600}
+.rml i{width:10px;height:10px;border-radius:50%;flex:none}
+.rmc{font-size:20px;line-height:1.4;padding:9px 14px;background:var(--panel);border-radius:12px;color:#c3cbd5;display:flex;align-items:center}
+.rmc.now{background:#14202c;color:var(--ink)}
+.rm2{gap:10px 12px;margin-top:24px}
+.rm2 .rmc{font-size:24px;padding:21px 18px;border-left:3px solid color-mix(in srgb,var(--lc) 45%,transparent)}
+.rm2 .rmc.now{border-left-color:var(--lc)}
+.rm2 .rml{font-size:24px}
+.rmx{flex:1;grid-template-columns:230px repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:16px 16px;margin-top:48px;margin-bottom:10px}
+.rmx .rml{font-size:34px;gap:16px}.rmx .rml i{width:14px;height:14px}
+.rmx .rmc em{font-style:normal;white-space:nowrap}.rmx .rmc>span{min-width:0}
+.rmx .rmc{font-size:28px;line-height:1.4;padding:24px 28px;border-radius:20px;border-left-width:4px}
+.rms{position:relative;padding:40px 0 14px 2px;display:flex;flex-direction:column;gap:2px}
+.rms::before{content:'';position:absolute;left:0;right:-12px;top:15px;height:2px;background:var(--line)}
+.rms:last-of-type::before{right:0;background:linear-gradient(90deg,var(--line),transparent)}
+.rms>i{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);color:var(--dim);font:600 17px/28px SF,PF;text-align:center;font-style:normal}
+.rms.now>i{background:var(--judge);border-color:var(--judge);color:#0b0d10;box-shadow:0 0 0 7px color-mix(in srgb,var(--judge) 22%,transparent)}
+.rms>span{font-size:20px;color:var(--dim)}.rms.now>span{color:var(--judge)}
+.rms>b{font-size:28px;font-weight:600}
+.rms .rmf{padding:8px 0 0}
+.rmt{display:flex;gap:40px;align-items:center;margin-top:40px}
+.rmt-l{flex:none;width:520px;display:flex;flex-direction:column;gap:6px;font-size:20px;line-height:1.4;color:var(--mute)}
+.rmt-l b{font-size:24px;color:var(--ink)}
+.rmt-b{flex:1;display:flex;gap:4px;height:76px;border-radius:20px;overflow:hidden}
+.rmt-b div{display:flex;align-items:center;padding:0 18px;font-size:20px;font-weight:600;color:#0b0d10;white-space:nowrap}
+.rmst{flex:1;display:flex;gap:10px;align-items:flex-end}
+.rmst div{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:14px 18px 0;border-radius:12px 12px 0 0;background:var(--panel);font-size:24px;font-weight:600;color:#c3cbd5;border-bottom:2px solid var(--line)}
+.rmst small{font-size:20px;font-weight:400;color:inherit;opacity:.8}
+.rmst .tg{background:color-mix(in srgb,var(--measure) 22%,var(--panel));color:var(--measure);border-bottom-color:var(--measure)}
+.rmst .op{background:transparent;border:2px dashed var(--line);border-bottom:2px solid var(--line);color:var(--dim)}
+.rmf{display:flex;flex-wrap:wrap;gap:6px;align-content:center;padding:6px 0}
+.rmf span{font-size:20px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.rmf.now span{border-color:var(--judge);color:var(--judge)}
+.okr{display:grid;grid-template-columns:200px repeat(4,1fr);gap:10px;margin-top:24px;flex:1;min-height:0}
+.okn{font-size:24px;font-weight:600;display:flex;flex-direction:column;justify-content:center}
+.okn span{font-size:20px;font-weight:400;color:var(--dim)}
+.okc{background:var(--panel);border-radius:12px;border-left:4px solid var(--c);padding:14px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.okk{font-size:20px;color:var(--mute);line-height:1.4;display:flex;justify-content:space-between}
+.okt{font-size:28px;line-height:1.3;font-weight:600;color:var(--ink)}
+.okk b{color:var(--dim);font-weight:600;margin-right:6px}
+.okk em{font-style:normal;color:var(--c);font-weight:600;margin-left:8px}
+.okd{font-size:20px;line-height:1.4}
+.anno{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.anno img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(18,21,27,.92);color:#fff;font:600 16px/27px SF,PF;text-align:center;border:1.5px solid rgba(255,255,255,.92);box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.legend2{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.legend2 div{display:grid;grid-template-columns:38px 1fr;gap:12px;font-size:24px;line-height:1.4;align-items:start}
+.legend2 i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#1b1f26;color:#fff;font:600 16px/27px SF,PF;text-align:center;border:1.5px solid rgba(255,255,255,.6);box-sizing:border-box;width:30px;height:30px}
+.legend2 small{display:block;color:var(--mute);font-size:20px}
+.legend2.lg4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px}
+.legend2.lg4 div{font-size:20px;grid-template-columns:34px 1fr;gap:8px}
+.legend2.lg4 small{font-size:20px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.thumbs figure{margin:0}
+.thumbs img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.thumbs figcaption{font-size:15px;color:var(--mute);margin-top:6px;line-height:1.4}
+.ok{color:var(--measure)} .no{color:#ff8a7a}
+/* notes overlay */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(10,12,15,.96);border-top:1px solid #333;padding:16px 24px;font-size:20px;line-height:1.5;color:#d8dee6;display:none;z-index:9}
+#notes.on{display:block}
+#hint{position:fixed;right:14px;top:10px;font-size:12px;color:#555;z-index:9}
+#hp{position:fixed;right:14px;top:30px;z-index:9;font:12px/1 inherit;color:#777;background:none;border:1px solid #333;border-radius:999px;padding:5px 10px;cursor:pointer}
+#hp:hover{color:#ccc;border-color:#666}
+#hp.off{color:#c9a15a;border-color:#6b5730}
+aside.notes{display:none}
+</style>
+<style>
+.research-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:20px 0 0}
+.research-summary p{font-size:22px;line-height:1.5;padding:18px 22px;border:1px solid #354151;border-radius:16px;background:var(--panel);color:var(--mute)}
+.research-summary b{display:block;color:var(--ink);font-size:24px;margin-bottom:6px}
+[data-original-page="38"] .papers .card{padding:24px 28px!important;gap:16px!important}
+[data-original-page="38"] .conf{margin-bottom:20px!important}
+[data-original-page="17"] .rstat .l{font-size:26px;line-height:1.4}
+[data-original-page="25"] .anno>img{height:100%;object-fit:contain}
+[data-original-page="14"] .swc>div:nth-child(-n+2){background:rgba(255,181,71,.08)!important;border-color:#9d783e!important}
+[data-original-page="14"] .swc{grid-template-columns:repeat(4,1fr)!important;grid-template-rows:1.15fr 1fr!important;gap:24px!important}
+[data-original-page="14"] .swc>div{grid-column:span 1;justify-content:center!important;padding:24px 28px!important}
+[data-original-page="14"] .swc>div:nth-child(-n+2){grid-column:span 2}
+[data-original-page="14"] .swc>div:nth-child(-n+2)>div:first-child{font-size:40px!important}
+[data-original-page="16"] .media img{object-fit:contain}
+[data-original-page="16"] .media{background:#080a0d}
+[data-original-page="38"] .conf img{object-fit:contain!important;background:#161b22}
+</style>
+<style id="presentation-theme">
+/* Shared presentation hierarchy, on the existing 1920 x 1080 canvas. */
+:root{--bg:#080809;--panel:#161618;--line:#303034;--ink:#f5f5f7;--mute:#b5b5bc;--dim:#94949e;--judge:#83bfff;--speed:#ffb34f;--measure:#83cbb8;--team:#a8b9d5;--acc:var(--speed)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.slide{--judge:#83bfff;--speed:#ffb34f;--measure:#83cbb8;--team:#a8b9d5;padding:88px 120px 96px}
+.slide:not(.sect){background:var(--bg)}
+h1{font-size:80px;line-height:1.12;letter-spacing:-.025em}
+h2{font-size:64px;line-height:1.16;letter-spacing:-.025em;margin-bottom:20px}
+.kicker{font-size:20px;font-weight:600;letter-spacing:.06em;color:var(--dim);margin-bottom:18px}
+.arc{line-height:1.45;color:var(--mute)}
+.logo{top:96px;height:18px;opacity:.36}
+.num{font:400 20px NS,PF,sans-serif;color:var(--dim);bottom:40px}
+.row{gap:48px}
+.card,.media,.gcell,.gp .v,.anno{border-radius:24px}
+.card,.gcell,.gp .v{border-color:transparent}
+.card{background:var(--panel)}
+.slide [style*="background:var(--panel)"]{border-color:var(--line)!important}
+.slide [style*="border:1px solid #46515f"]{border-color:var(--line)!important}
+.judge{padding:24px 28px;border-radius:20px;line-height:1.55;background:var(--panel)}
+.judge b{color:var(--ink)}
+.sec{font-size:30px;line-height:1.3;letter-spacing:-.01em}
+.tag{border:0;background:var(--panel);font-size:18px;padding:7px 14px}
+.pill{background:#27272b;color:#c4c4ca;border-radius:8px;padding:4px 10px}
+.stat .v{font-family:SF,PF,sans-serif;letter-spacing:-.035em}
+.stat .l{line-height:1.45}
+.rstat{padding:28px 0;border-bottom:0}
+.rstat .stat{padding-left:32px}
+.rstat .stat .v{font-size:68px}
+.rstat .stat .v em{font-size:28px;color:var(--mute)}
+.retro .sec{margin-bottom:24px}
+.retro ul.l{gap:28px}
+ul.l li::before{width:8px;height:8px;top:19px}
+.retro ul.l li::before{top:16px}
+ul.l li{padding-left:26px}
+.flow .s{border-radius:20px;padding:26px;border-color:var(--line)}
+.flow .ar{font-size:28px;color:var(--dim)}
+.quote{font-family:NS,PF,sans-serif;background:var(--panel);border-radius:16px;border-top:0;border-right:0;border-bottom:0;padding:18px 22px;color:var(--mute)}
+.ep .a,.rmc,.gp p{color:var(--mute)}
+.okc{background:var(--panel);border-left-width:3px;border-radius:16px}
+.okn{line-height:1.4}
+.okt{font-size:26px;line-height:1.4}
+.research-summary p{border:0;background:var(--panel);padding:22px 24px}
+.research-summary b{font-size:24px;font-weight:600}
+.b-other{background:#a6adb9;color:#101114}
+.b-game{background:#366b66;color:#e3f3ee;border-color:#639d91}
+.sect::after{display:none}
+.sect .pn{font-family:NS,PF,sans-serif;font-size:44px;font-weight:400;letter-spacing:.12em;filter:none;text-shadow:none;color:var(--ink)}
+.sect .pn b{font-weight:600;letter-spacing:.14em;color:var(--ink);background:none}
+.sect .xt{gap:40px}
+.sect .sub{font-size:22px;letter-spacing:.08em;color:var(--mute)}
+.cap{border-radius:10px;background:rgba(0,0,0,.68);padding:7px 14px}
+#hint,#hp{opacity:0;transition:opacity .2s}
+body:hover #hint,body:hover #hp,#hp:focus-visible{opacity:1}
+[data-original-page="12"] h2{font-size:56px}
+[data-original-page="10"]>.row{align-items:stretch!important;margin-top:36px!important}
+[data-original-page="10"]>.row>.col:first-child{justify-content:space-evenly!important;gap:24px!important}
+[data-original-page="10"]>.row>.col:last-child{align-self:center;border:0!important;padding:44px!important}
+[data-original-page="14"] .swc{grid-template-rows:192px 1fr!important;gap:40px 32px!important;margin-top:32px!important}
+[data-original-page="14"] .swc>div{background:transparent!important;border:0!important;border-radius:0!important;padding:32px 24px!important;justify-content:flex-start!important}
+[data-original-page="14"] .swc>div:nth-child(-n+2){background:#1b1813!important;border-radius:24px!important;padding:28px 36px!important;justify-content:center!important}
+[data-original-page="14"] .swc>div:nth-child(-n+2)>div:first-child{font-size:36px!important}
+[data-original-page="14"] .swc>div:nth-child(n+3){border-top:1px solid var(--line)!important}
+[data-original-page="14"] .swc>div:nth-child(n+3)>div:first-child{color:var(--dim);font-size:18px!important}
+[data-original-page="16"]>div[style*="display:flex"]>div{border-color:#5d5d65!important;border-radius:24px!important}
+[data-original-page="25"]>.row>.col:first-child{border:0!important}
+[data-original-page="33"]>div[style*="display:grid"]>div{border-color:transparent!important;border-radius:24px!important}
+[data-original-page="36"]>.row>.col:first-child{border:0!important}
+[data-original-page="38"] .papers .card{border:0;padding:28px 32px!important}
+/* Keep media contained within each slide's content area. */
+.slide:has(video[src="media/orb-old-row.mp4"])>.row{align-items:stretch!important;margin-top:28px!important}
+.slide:has(video[src="media/orb-old-row.mp4"])>.row>.col:first-child{width:auto!important;flex:2.3!important;min-height:0;display:grid;grid-template-rows:190px 1fr;gap:24px!important}
+.slide:has(video[src="media/orb-old-row.mp4"]) .media{aspect-ratio:auto!important;min-height:0}
+.slide:has(video[src="media/orb-old-row.mp4"]) .media video{object-fit:contain}
+.slide:has(video[src="media/orb-old-row.mp4"])>.row>.col:last-child{flex:1!important;padding-left:12px}
+.gplay{gap:28px 40px;margin-top:24px;margin-bottom:32px}
+.gp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;padding:20px;background:var(--panel);border-radius:24px}
+.gp .v{width:100%;height:100%;aspect-ratio:auto;min-height:0;border:0;border-radius:16px}
+.gp .v video{object-fit:contain}
+.gp .t{font-size:30px;line-height:1.3;letter-spacing:-.01em}
+.gp .t small{font-size:21px;line-height:1.4;margin-top:8px;color:var(--mute)}
+.gp p{font-size:24px;line-height:1.55;margin-top:18px}
+.slide:has(.okr){--judge:#83bfff!important;--speed:#ffb34f!important;--measure:#83cbb8!important;--team:#a8b9d5!important}
+.slide:has(.okr) .okr{grid-template-columns:240px repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.slide:has(.okr) .okn{text-wrap:balance;padding-right:8px}
+.slide:has(.okr) .okc{padding:18px 22px}
+.slide:has(.okr) .okt{font-size:25px;font-weight:400;line-height:1.45}
+.slide:has(.okr) .okk{font-size:18px}
+
+/* Retrospectives: open method rows and a compact next-actions panel. */
+.slide.retro>.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);flex:0 0 auto;margin-top:64px!important;margin-bottom:0;gap:80px;align-items:start!important}
+.slide.retro>.row>.col{padding:0;background:none;border:0;border-radius:0}
+.slide.retro>.row>div:not(.col){display:none}
+.slide.retro .sec{font-size:28px;font-weight:500;letter-spacing:.04em;margin-bottom:30px}
+.slide.retro ul.l{gap:0}
+.slide.retro ul.l li{font-size:34px;font-weight:500;line-height:1.55;padding:30px 0;border-top:1px solid #303033}
+.slide.retro ul.l li::before{display:none}
+.slide.retro ul.l small{font-size:23px;font-weight:400;line-height:1.55;margin-top:10px;color:#a1a1a6}
+.slide.retro>.row>.col:first-child .sec{color:var(--mute)!important}
+.slide.retro>.row>.col:first-child ul.l li:last-child{border-bottom:1px solid #303033}
+.slide.retro>.row>.col:last-child{padding:38px 42px 24px;background:#141416;border:1px solid #343438;border-radius:24px}
+.slide.retro>.row>.col:last-child .sec{color:var(--speed)!important;margin-bottom:26px}
+.slide.retro>.row>.col:last-child ul.l li{font-size:32px;padding:26px 0;border-color:#303033}
+.slide.retro>.row>.col:last-child ul.l li:first-child{border-top:0;padding-top:0}
+.slide.retro:has(.col:first-child li:nth-child(4)) ul.l li{padding-top:22px;padding-bottom:22px}
+@media(prefers-reduced-motion:reduce){.slide.on,.sect.on *, .slide.on .bar{animation:none!important}.fr{transition:none}}
+</style>
+</head>
+<body>
+<div id="hint">← → 翻页 · N 讲稿 · F 全屏 · H 学习计划</div>
+<button id="hp" type="button">隐藏学习计划</button>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide" style="justify-content:center" data-nobar>
+  <video src="media/cover-walkout.mp4" muted loop playsinline style="position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;opacity:.8;mask-image:linear-gradient(90deg,transparent,#000 40%)"></video>
+  <div style="position:relative;max-width:1000px">
+    <div class="kicker">转正答辩 · 2026.07.06 — 2027.01.06</div>
+    <h1 style="font-size:88px">把交互想法做成产品</h1>
+    <div style="margin-top:56px;font-size:34px;line-height:1.5">赵子锐<br><span style="color:var(--mute)">XR 交互工程师 · VITURE Unity 团队</span></div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt="VITURE">
+  <aside class="notes">各位好，我是赵子锐，XR 交互工程师。今天的汇报在试用期的工作内容和成绩，我是如何把交互想法快速实现做成产品的</aside>
+</section>
+
+<!-- 2 项目总览地图 -->
+<section class="slide">
+  <div class="kicker">项目总览</div>
+  <h2>试用期项目时间线</h2>
+  <div class="map" id="map"></div>
+  <div style="display:flex;gap:88px;margin-top:10px">
+    <div class="stat"><div class="v">13</div><div class="l">个项目</div></div>
+    <div class="stat"><div class="v">~1430</div><div class="l">个本人提交 · 18 个仓库</div></div>
+    <div class="stat"><div class="v" style="color:var(--acc)">3</div><div class="l">条产品线同事在用</div></div>
+    <div class="src" style="align-self:flex-end;margin-left:auto">bar 长度 = 项目时间跨度；数字 = 本人提交数 〔git，12-02〕</div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt="">
+  <aside class="notes">先看总览时间线。从七月份入职一共完成了 13 个项目。最上面是三条产品线：Web 插件、桌面空间、Vitrine，〔点一下〕接着是小游戏，前三个月我用游戏探索从想法到ai生成资源模型动画，并测试落实到能玩的流程。最后是交付给团队的项目和工具。贯穿一条主线：通过主动探索和快速迭代，为公司发现并验证新可能性。</aside>
+</section>
+
+<!-- 章节页 产品线 ① -->
+<section class="slide sect">
+  <div class="xt"><img src="media/viture-wordmark-white.png" alt="VITURE"><svg viewBox="0 0 15 15" fill="none"><path d="M1 1l13 13M14 1L1 14"/></svg><span class="pn">WEB 插件</span></div>
+  <div class="sub">发现并打通 WebXR 接入路径</div>
+  <div class="num"></div>
+  <aside class="notes">第一条产品线：Web 插件，网页一键进眼镜。</aside>
+</section>
+
+<!-- 3h Webspace 亮点 -->
+<section class="slide" style="--acc:var(--judge)">
+  <h2><img src="media/logo-webspace.png" alt="" style="height:1.2em;vertical-align:-0.24em;margin-right:18px;border-radius:22%">Web 插件：打通 Chrome 和眼镜</h2>
+  <div class="row" style="gap:72px;flex:1;min-height:0;margin-top:56px;margin-bottom:64px;align-items:center">
+    <div class="media" style="flex:none;height:100%;aspect-ratio:16/9"><video src="media/sim-plugin-menu.mp4" muted loop playsinline></video><div class="cap">插件菜单</div></div>
+    <div class="col" style="flex:1;gap:48px;justify-content:center">
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">01</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px;color:var(--acc)">WebXR 游戏<br>全线支持</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">AR、VR 模式都能进</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">02</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">三种观看模式<br>无缝切换</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">多屏网页、巨幕视频、全景视频</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">03</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">15 种全景格式</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">5 种投影，2D 和 3D 都有</div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">Web 插件把 Chrome 浏览器和眼镜打通：Chrome 里的网页、视频和 WebXR 作品，直接进眼镜。第一，我们可以做到对WebXR 游戏全线支持，AR 和 VR 模式都能进。第二，多屏网页、巨幕视频、全景视频三种观看模式可以无缝切换，满足网页中的所有需求。第三，支持 15 种全景格式</aside>
+</section>
+
+<!-- 4a2 Webspace 演示：全景 -->
+<section class="slide" style="--acc:var(--judge);padding:0;background:#000">
+  <div class="media contain" style="flex:1;min-height:0;border-radius:0"><video src="media/sim-pano-3rd.mp4" muted loop playsinline></video></div>
+  <div class="num"></div>
+  <aside class="notes">这段视频演示了眼镜里的实机体验：用户可以自由拖拽摆放窗口页面，页面上方bar显示了插件中的可用功能，可以无缝从多屏进巨幕影院模式，两侧栏可以无限制滑动评论和推荐；点 360°，多屏可以直接让出眼镜，全景视频展开。</aside>
+</section>
+
+<!-- 3c Webspace 对比 -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ① · Web 插件</div>
+  <h2>和直连投屏比</h2>
+  <div class="arc">直连投屏：眼镜用线接电脑，当一块外接显示器用，看到的是整个桌面</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:24px"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div style="aspect-ratio:1/0.92;border-radius:20px;overflow:hidden;background:#000"><video src="media/ws-c-multi.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="font-size:34px;font-weight:600;color:var(--acc);margin-top:6px">网页</div><div style="font-size:28px;line-height:1.4;font-weight:600">多个网页自由摆放，自由观看</div><div style="font-size:20px;color:var(--dim);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">直连投屏　所有网页挤在一块平面屏里</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div style="aspect-ratio:1/0.92;border-radius:20px;overflow:hidden;background:#000"><video src="media/ws-c-big.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="font-size:34px;font-weight:600;color:var(--acc);margin-top:6px">视频</div><div style="font-size:28px;line-height:1.4;font-weight:600">放成巨幕，两侧评论和推荐自由滚动</div><div style="font-size:20px;color:var(--dim);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">直连投屏　视频只是桌面上的一个窗口</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div style="aspect-ratio:1/0.92;border-radius:20px;overflow:hidden;background:#000"><video src="media/ws-c-pano.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="font-size:34px;font-weight:600;color:var(--acc);margin-top:6px">360° 视频</div><div style="font-size:28px;line-height:1.4;font-weight:600">进全景，覆盖常见的全景格式</div><div style="font-size:20px;color:var(--dim);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">直连投屏　只能在平面里用鼠标拖着看</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div style="aspect-ratio:1/0.92;border-radius:20px;overflow:hidden;background:#000"><video src="media/ws-c-xr.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="font-size:34px;font-weight:600;color:var(--acc);margin-top:6px">WebXR 作品</div><div style="font-size:28px;line-height:1.4;font-weight:600">随意进入 AR / VR 模式</div><div style="font-size:20px;color:var(--dim);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">直连投屏　进不了 AR / VR 模式</div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">对比直连投屏：现在的插件可以摆脱单一窗口和空间的限制，自由摆放、自由观看。观看视频可以不受页面范围限制自由滚动两侧的评论和推荐。360 视频能真正支持全景视频甚至是3d视频。插件里可以随意适配WebXR 作品进入 AR 或 VR 游戏。</aside>
+</section>
+
+<!-- 3b Webspace 插件用法 -->
+<section data-original-page="7" class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ① · Web 插件</div>
+  <h2>体验设计</h2>
+  <div class="row" style="margin-top:24px;gap:48px;margin-bottom:72px">
+    <div class="col" style="flex:0 0 58%">
+    <div class="wsx" onclick="event.stopPropagation()">
+      <style>
+        .wsx{flex:1;min-height:0;position:relative;--j:#5cbfa5;font-family:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;color:#fff}
+        .wsx-win{position:absolute;inset:0;display:flex;flex-direction:column;background:#0b0d10;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;transition:inset .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+        .wsx.xr .wsx-win{inset:38px 0 0 48px;border-color:var(--j);box-shadow:-14px -14px 40px rgba(0,0,0,.7)}
+        .wsx-old{position:absolute;inset:0 48px 38px 0;background:#15161a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:9px 16px;font-size:15px;color:#8d9099;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+        .wsx.xr .wsx-old{opacity:1;pointer-events:auto}
+        .wsx-who{flex:none;padding:0 12px;height:26px;line-height:26px;border-radius:13px;background:#2a2b30;font-size:14px;color:#c9ccd2;white-space:nowrap}
+        .wsx.xr .wsx-who{background:var(--j);color:#0b0d10;font-weight:600}
+        .wsx-game{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+        .wsx-body.pano .wsx-game,.wsx-body.pano .wsx-vr{display:none}
+        .wsx-body.in::before{opacity:0}
+        .wsx-vr{position:absolute;z-index:2;left:50%;bottom:58px;transform:translateX(-50%);height:46px;padding:0 30px;border-radius:23px;background:rgba(40,42,48,.9);color:#8d9099!important;font-size:18px;font-weight:600;border:1px solid rgba(255,255,255,.18)!important;white-space:nowrap}
+        .wsx.xr .wsx-vr{background:var(--j);color:#0b0d10!important;border-color:transparent!important}
+        .wsx-row.pri{background:var(--j);color:#0b0d10;font-weight:600}
+        .wsx-row.pri:hover{background:#6fd0b6}
+        .wsx-row.pri em{color:#0b0d10}
+        .wsx:not(.xr) #wsxMenu .wsx-row:not(.pri),.wsx.xr #wsxMenu .wsx-row.pri{display:none}
+        .wsx button{font:inherit;color:inherit;border:0;cursor:pointer;margin:0}
+        .wsx-bar{flex:none;height:46px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#1d1e22;border-bottom:1px solid rgba(255,255,255,.08)}
+        .wsx-url{flex:1;height:30px;border-radius:15px;background:#0f1013;display:flex;align-items:center;gap:9px;padding:0 14px;font-size:15px;color:#b8bcc4;min-width:0;white-space:nowrap;overflow:hidden}
+        .wsx-url i{width:10px;height:10px;border-radius:3px;background:#ff4040;flex:none}
+        .wsx-ext{position:relative;width:34px;height:34px;border-radius:9px;background:transparent;display:grid;place-items:center;padding:0}
+        .wsx-ext img{width:26px;height:26px;border-radius:22%;display:block}
+        .wsx-ext:hover,.wsx-ext.on{background:rgba(255,255,255,.12)}
+        .wsx-ext::after{content:'';position:absolute;inset:-3px;border-radius:12px;border:2px solid var(--j);opacity:0;animation:wsx-p 1.8s ease-out infinite}
+        .wsx-ext.on::after{display:none}
+        @keyframes wsx-p{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+        .wsx-tip{font-size:15px;color:var(--j);white-space:nowrap}
+        .wsx-body{flex:1;min-height:0;position:relative;background:#000 url(media/ws-pano-preview.jpg) center/cover}
+        .wsx-body::before{display:none}
+        .wsx-cap{position:absolute;z-index:2;left:14px;bottom:12px;font-size:16px;color:#d5d8de;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:8px}
+        .wsx-cards{position:absolute;z-index:2;top:10px;right:10px;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px}
+        .wsx-card{width:244px;background:#0e0e10;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:12px;font-size:14px;animation:wsx-in .18s cubic-bezier(.2,.8,.2,1);transform-origin:top right}
+        .wsx-card[hidden]{display:none}
+        @keyframes wsx-in{from{opacity:0;transform:scale(.96) translateY(-6px)}}
+        .wsx-brand{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+        .wsx-brand b{display:flex;align-items:center;gap:7px;font-weight:600;font-size:11px;letter-spacing:.2em}
+        .wsx-brand b::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--j)}
+        .wsx-brand span{margin-left:auto;padding:1px 9px;border-radius:999px;background:#232327;font-size:11px;line-height:18px;font-weight:500}
+        .wsx-brand svg{width:17px;height:17px;color:#b8bcc4}
+        .wsx-row{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 12px;margin-bottom:6px!important;background:#1a1a1d;border-radius:10px;font-weight:500;text-align:left;transition:background .12s}
+        .wsx-row:last-child{margin-bottom:0!important}
+        .wsx-row:hover,.wsx-row.on{background:#2a2a2f}
+        .wsx-row.on{box-shadow:inset 0 0 0 1px var(--j)}
+        .wsx-row svg{width:18px;height:18px;color:#c9ccd2;flex:none}
+        .wsx-row em{margin-left:auto;font-style:normal;font-size:16px;color:#8d9099}
+        .wsx-prev{height:118px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:url(media/ws-pano-preview.jpg) center/cover;margin-bottom:8px}
+        .wsx-sel{position:relative;margin-bottom:8px}
+        .wsx-sel>button{display:flex;align-items:center;width:100%;height:34px;padding:0 12px;background:#18181b;border:1px solid rgba(255,255,255,.16);border-radius:10px;text-align:left}
+        .wsx-sel>button::after{content:'';margin-left:auto;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-2px)}
+        .wsx-sel ul{display:none;position:absolute;z-index:5;left:0;right:0;top:36px;margin:0;padding:4px;list-style:none;background:#1f1f23;border:1px solid rgba(255,255,255,.2);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+        .wsx-sel.open ul{display:block}
+        .wsx-sel li{height:28px;line-height:28px;padding:0 10px;border-radius:7px;cursor:pointer}
+        .wsx-sel li:hover{background:#34343a}
+        .wsx-sel li.on{color:var(--j)}
+        .wsx-go,.wsx-x{display:block;width:100%;height:38px;border-radius:999px;font-weight:500;text-align:center}
+        .wsx-go{background:var(--j);color:#0b0d10!important;margin-bottom:7px!important}
+        .wsx-x{background:#232327}
+        .wsx-set{display:flex;align-items:center;width:calc(100% + 24px);margin:10px -12px -12px!important;padding:0 14px;height:38px;background:transparent;border-top:1px solid rgba(255,255,255,.12)!important;text-align:left}
+        .wsx-set::after{content:'';margin-left:auto;width:7px;height:7px;border-right:1.5px solid #9a9da5;border-bottom:1.5px solid #9a9da5;transform:rotate(45deg)}
+        .wsx-set.on::after{transform:rotate(-135deg) translate(-3px,-3px)}
+        .wsx-f{margin-bottom:9px}
+        .wsx-f>div{display:flex;align-items:center;gap:8px;height:26px}
+        .wsx-f output{margin-left:auto;color:#a4a7ae}
+        .wsx-f output.l{margin-left:0}
+        .wsx-f input{display:block;width:100%;margin:4px 0 0;accent-color:var(--j);height:14px}
+        .wsx-seg{margin-left:auto;display:flex;padding:2px;background:#232327;border-radius:8px}
+        .wsx-seg button{height:22px;padding:0 9px;border-radius:6px;background:transparent;color:#9a9da5;font-size:13px}
+        .wsx-seg button.on{background:#3a3a41;color:#fff}
+        .wsx-reset{display:block;width:calc(100% + 24px);margin:4px -12px -12px!important;height:36px;background:transparent;border-top:1px solid rgba(255,255,255,.12)!important;color:#9a9da5!important;text-align:center}
+        .wsx-barimg{display:block;width:100%;border-radius:8px}
+        .wsx-note{font-size:13px;line-height:1.45;color:#a4a7ae;margin-top:8px}
+      </style>
+      <div class="wsx-old" onclick="wsx.back()">平时的浏览器 · 点这里回到上一步</div>
+      <div class="wsx-win">
+      <div class="wsx-bar">
+        <span class="wsx-who" id="wsxWho">平时的浏览器</span>
+        <div class="wsx-url"><i></i><span id="wsxUrl">萤群 Swarm · WebXR 游戏</span></div>
+        <span class="wsx-tip" id="wsxTip">点插件图标 →</span>
+        <button class="wsx-ext" id="wsxExt" onclick="wsx.menu()" aria-label="Web 插件"><img src="media/logo-webspace.png" alt=""></button>
+      </div>
+      <div class="wsx-body" id="wsxBody" data-nobar>
+        <video class="wsx-game" src="media/g-swarm.mp4" muted loop playsinline></video>
+        <button class="wsx-vr" id="wsxVr" onclick="wsx.vr()">进入 VR</button>
+        <div class="wsx-cap" id="wsxCap">平时的浏览器 · 点右上角的插件图标</div>
+        <div class="wsx-cards">
+          <div class="wsx-card" id="wsxMenu" hidden>
+            <div class="wsx-brand"><b>VITURE</b><span>Web 插件</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><circle cx="12" cy="10" r="2" fill="currentColor"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <button class="wsx-row pri" onclick="wsx.hand()">XR 浏览器<em>›</em></button>
+            <button class="wsx-row" data-k="multi" onclick="wsx.pick('multi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="8" width="14" height="9" rx="1.5"/><path d="M3 13V5.5A1.5 1.5 0 0 1 4.5 4H16M11 21h6M14 17v4"/></svg>多屏网页<em>›</em></button>
+            <button class="wsx-row" data-k="big" onclick="wsx.pick('big')"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="7" width="5" height="10"/><rect x="9.5" y="7" width="5" height="10"/><rect x="16" y="7" width="5" height="10"/></svg>巨幕视频<em>›</em></button>
+            <button class="wsx-row" data-k="pano" onclick="wsx.pick('pano')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12c2.5 3 14.5 3 17 0M3.5 12c2.5-3 14.5-3 17 0"/></svg>全景视频<em>›</em></button>
+          </div>
+          <div class="wsx-card" id="wsxPano" hidden>
+            <div class="wsx-brand"><b>VITURE</b><span>全景视频</span></div>
+            <div class="wsx-prev"></div>
+            <div class="wsx-sel" id="wsxFmt"><button onclick="wsx.sel(this)">360°</button><ul><li class="on">360°</li><li>180°</li><li>YouTube 360°</li><li>立方体</li><li>鱼眼</li></ul></div>
+            <div class="wsx-sel" id="wsx3d"><button onclick="wsx.sel(this)">2D</button><ul><li class="on">2D</li><li>上下 3D</li><li>左右 3D</li></ul></div>
+            <button class="wsx-go" id="wsxGo" onclick="wsx.go()">进入全景</button>
+            <button class="wsx-x" onclick="wsx.pick(null)">关闭</button>
+            <button class="wsx-set" id="wsxSetBtn" onclick="wsx.set()">设置</button>
+          </div>
+          <div class="wsx-card" id="wsxSet" hidden>
+            <div class="wsx-f"><div>方向<output class="l" id="wsxO0">0°</output><span class="wsx-seg"><button class="on" onclick="wsx.seg(this)">左右</button><button onclick="wsx.seg(this)">上下</button></span></div><input type="range" min="-180" max="180" value="0" data-o="wsxO0" data-u="°" oninput="wsx.rng(this)"></div>
+            <div class="wsx-f"><div>视野<output id="wsxO1">360°</output></div><input type="range" min="60" max="360" value="360" data-o="wsxO1" data-u="°" oninput="wsx.rng(this)"></div>
+            <div class="wsx-f"><div>距离<output id="wsxO2">0</output></div><input type="range" min="0" max="100" value="0" data-o="wsxO2" data-u="" oninput="wsx.rng(this)"></div>
+            <div class="wsx-f"><div>3D 深度<output id="wsxO3">0.0°</output></div><input type="range" min="-5" max="5" step="0.1" value="0" data-o="wsxO3" data-u="°" data-d="1" oninput="wsx.rng(this)"></div>
+            <button class="wsx-reset" onclick="wsx.reset()">恢复默认</button>
+          </div>
+          <div class="wsx-card" id="wsxBar" hidden>
+            <img class="wsx-barimg" src="media/ws-bar.png" alt="">
+            <div class="wsx-note" id="wsxBarNote"></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <script>
+      window.wsx=(()=>{const $=id=>document.getElementById(id),W=()=>document.querySelector('.wsx');
+        const GAME='萤群 Swarm · WebXR 游戏',PANO='youtube.com · 珠峰 · 8K 航拍 360°';
+        const CAP=()=>W().classList.contains('xr')?'XR 浏览器 · 点插件选多屏、巨幕、全景，或点页面自己的「进入 VR」':'平时的浏览器 · 点右上角的插件图标';
+        const cap=t=>{$('wsxCap').textContent=t||CAP()};
+        const show=(id,on)=>{$(id).hidden=!on};
+        const closeSel=()=>document.querySelectorAll('.wsx-sel.open').forEach(e=>e.classList.remove('open'));
+        const mark=k=>document.querySelectorAll('#wsxMenu .wsx-row').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+        const leave=()=>{$('wsxBody').classList.remove('in');$('wsxVr').textContent='进入 VR'};
+        const pick=k=>{closeSel();mark(k);show('wsxPano',k==='pano');show('wsxBar',k==='multi'||k==='big');
+          $('wsxBody').classList.toggle('pano',k==='pano');$('wsxUrl').textContent=k==='pano'?PANO:GAME;if(k)leave();
+          if(k!=='pano'){show('wsxSet',false);$('wsxSetBtn').classList.remove('on')}
+          if(k==='multi')$('wsxBarNote').textContent='几个标签页各当一块屏进眼镜。每块屏上方是这排按钮：巨幕、全景、返回、添加网页、最小化、关闭';
+          if(k==='big')$('wsxBarNote').textContent='视频放成巨幕，两侧栏收起。屏上方还是这排按钮，点「返回」回到多屏'};
+        const menu=on=>{show('wsxMenu',on);$('wsxExt').classList.toggle('on',on);$('wsxTip').style.visibility=on?'hidden':'';if(!on)pick(null)};
+        document.querySelectorAll('.wsx-sel li').forEach(li=>li.onclick=()=>{const s=li.parentElement.parentElement;s.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));s.firstElementChild.textContent=li.textContent;s.classList.remove('open')});
+        const to=xr=>{menu(false);leave();W().classList.toggle('xr',xr);$('wsxWho').textContent=xr?'XR 浏览器 · 新窗口':'平时的浏览器';cap()};
+        return{
+          menu(){menu($('wsxMenu').hidden)},
+          pick,
+          hand(){menu(false);cap('正在打开 XR 浏览器…');clearTimeout(W()._t);W()._t=setTimeout(()=>to(true),700)},
+          back(){to(false)},
+          vr(){const b=$('wsxBody');if(!W().classList.contains('xr')){cap('平时的浏览器里「进入 VR」点不动：先点插件图标 →「XR 浏览器」');return}
+            menu(false);const on=b.classList.toggle('in');$('wsxVr').textContent=on?'退出 VR':'进入 VR';cap(on?'已进入眼镜 · 眼镜里的画面':'')},
+          sel(b){const s=b.parentElement,o=s.classList.contains('open');closeSel();s.classList.toggle('open',!o)},
+          set(){const on=$('wsxSet').hidden;show('wsxSet',on);$('wsxSetBtn').classList.toggle('on',on)},
+          seg(b){[...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b))},
+          rng(r){$(r.dataset.o).textContent=(r.dataset.d?(+r.value).toFixed(1):r.value)+r.dataset.u},
+          reset(){document.querySelectorAll('#wsxSet input').forEach(r=>{r.value=r.defaultValue;this.rng(r)});this.seg(document.querySelector('#wsxSet .wsx-seg button'))},
+          go(){const b=$('wsxGo');b.textContent='已进入 · '+$('wsxFmt').firstElementChild.textContent+' · '+$('wsx3d').firstElementChild.textContent;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='进入全景',1800)}
+        }})();
+      </script>
+    </div>
+    </div>
+    <div class="col" style="flex:1;justify-content:space-between">
+      <div style="display:flex;flex-direction:column"><div style="display:flex;gap:24px"><div style="flex:none;width:14px;display:flex;flex-direction:column;align-items:center"><div style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--acc);margin-top:13px"></div><div style="flex:1;width:0;border-left:2px dotted var(--acc);opacity:.55;margin:8px 0 -5px"></div></div><div style="padding-bottom:34px"><div style="font-size:28px;line-height:1.4">在 Chrome 里点插件图标</div><div style="font-size:20px;line-height:1.4;color:var(--mute);margin-top:6px">弹窗里只有一个按钮「XR 浏览器」</div></div></div><div style="display:flex;gap:24px"><div style="flex:none;width:14px;display:flex;flex-direction:column;align-items:center"><div style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--acc);margin-top:13px"></div><div style="flex:1;width:0;border-left:2px dotted var(--acc);opacity:.55;margin:8px 0 -5px"></div></div><div style="padding-bottom:34px"><div style="font-size:28px;line-height:1.4">打开 XR 浏览器窗口</div><div style="font-size:20px;line-height:1.4;color:var(--mute);margin-top:6px">当前网页带过去，原来的视频自动暂停</div></div></div><div style="display:flex;gap:24px"><div style="flex:none;width:14px;display:flex;flex-direction:column;align-items:center"><div style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--acc);margin-top:13px"></div><div style="flex:1;width:0;border-left:2px dotted var(--acc);opacity:.55;margin:8px 0 -5px"></div></div><div style="padding-bottom:34px"><div style="font-size:28px;line-height:1.4">看网页、视频：再点一次插件</div><div style="font-size:20px;line-height:1.4;color:var(--mute);margin-top:6px">选多屏、巨幕或全景</div></div></div><div style="display:flex;gap:24px"><div style="flex:none;width:14px;display:flex;flex-direction:column;align-items:center"><div style="flex:none;width:14px;height:14px;border-radius:50%;background:var(--acc);margin-top:13px"></div></div><div style="padding-bottom:0"><div style="font-size:28px;line-height:1.4">玩 WebXR 游戏：点页面上的「进入 VR」</div><div style="font-size:20px;line-height:1.4;color:var(--mute);margin-top:6px">不经过插件，直接进眼镜</div></div></div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">接下来是插件的界面。首先，在你自己平时的浏览器里安装好插件，点插件图标，弹窗里只有一个按钮「XR 浏览器」，点了以后弹出一个新的浏览器窗口，当前网页会带过去。然后，在这个新窗口里可以自由选择多屏、巨幕或全景；或者直接点击进入WebXR 作品的，比如我做的萤群 Swarm，</aside>
+</section>
+
+<!-- 3 Webspace ① -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ① · Web 插件</div>
+  <h2>怎么做到的</h2>
+  <div style="margin-top:112px;display:flex;flex-direction:column;gap:32px"><div style="display:grid;grid-template-columns:repeat(5,1fr);column-gap:28px;align-items:center"><div><div style="width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#000"><video src="media/hp-portal.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div></div><div><div style="width:100%;aspect-ratio:4/3;box-sizing:border-box;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:0 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:20px;line-height:1.25"><div style="color:var(--mute)">① 现有网页自动重排到 3D</div><div style="color:var(--mute)">② 空间超文本</div><div style="color:var(--acc);font-weight:600">③ 拆成多个面板环绕用户</div></div></div><div><div style="width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--acc)"><video src="media/g-neon.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div></div><div><div style="width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#000"><img src="media/ws-popup.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div></div><div><div style="width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#000"><img src="media/ws-c-multi.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);column-gap:28px;align-items:center;position:relative;height:28px"><div style="position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--acc);opacity:.6"></div><div style="justify-self:center;width:14px;height:14px;border-radius:50%;background:var(--acc);position:relative;z-index:1"></div><div style="justify-self:center;width:14px;height:14px;border-radius:50%;background:var(--acc);position:relative;z-index:1"></div><div style="justify-self:center;width:22px;height:22px;border-radius:50%;background:var(--acc);position:relative;z-index:1;box-shadow:0 0 0 6px rgba(255,255,255,.10)"></div><div style="justify-self:center;width:14px;height:14px;border-radius:50%;background:var(--acc);position:relative;z-index:1"></div><div style="justify-self:center;width:14px;height:14px;border-radius:50%;background:var(--acc);position:relative;z-index:1"></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);column-gap:28px;align-items:center;align-items:start"><div style="text-align:center"><div style="font-size:24px;color:var(--acc);font-family:SF,PF">08-19</div><div style="font-size:34px;font-weight:600;margin-top:6px;white-space:nowrap">Hand Portal</div></div><div style="text-align:center"><div style="font-size:24px;color:var(--acc);font-family:SF,PF">硕士期间</div><div style="font-size:34px;font-weight:600;margin-top:6px;white-space:nowrap">网页空间化研究</div></div><div style="text-align:center"><div style="font-size:24px;color:var(--acc);font-family:SF,PF">09-09</div><div style="font-size:34px;font-weight:600;margin-top:6px;white-space:nowrap;color:var(--acc)">发现 WebXR</div></div><div style="text-align:center"><div style="font-size:24px;color:var(--acc);font-family:SF,PF">10-14</div><div style="font-size:34px;font-weight:600;margin-top:6px;white-space:nowrap">稳定打开 WebXR</div></div><div style="text-align:center"><div style="font-size:24px;color:var(--acc);font-family:SF,PF">10-20</div><div style="font-size:34px;font-weight:600;margin-top:6px;white-space:nowrap">三个功能</div></div></div></div>
+  <div style="margin-top:auto;margin-bottom:40px;display:flex;align-items:baseline;gap:24px;padding:24px 32px;border-radius:20px;background:var(--panel);border:1px solid var(--line)"><b style="font-size:28px;color:var(--acc);flex:none;font-family:SF,PF">09-09 一天内</b><span style="font-size:28px;line-height:1.4">调研发现 Chrome 的 WebXR 在 Windows 上走 OpenXR <span style="color:var(--dim)">→</span> 接上已有 runtime，实测进眼镜，90 Hz、6DoF、手射线 <span style="color:var(--dim)">→</span> 插件原型把普通网页放进眼镜</span></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">这个项目最开始的构思是来自一个是 08-19 做的 Hand Portal小游戏，双手比框拉出一扇门，门里是 360 图片和视频，由此想到网页上的 360 视频也可以直接进眼镜；另一个是我硕士期间做过拆分空间网页的研究。插件的多屏网页走的是第三条。然后是在修祥做的 runtime 支持 OpenXR之后，我发现 调研链路，发现 Chrome 在 Windows 上的 WebXR 后端本身就是一个 OpenXR 客户端。但是测试后发现Chrome 里「进入 VR」会被沙箱拦住，所以让插件弹出一个单独启动的 XR 浏览器窗口，用户只多点一下。上午提出眼镜打开网页就进 XR的需求晚上做出插件原型。之后稳定后补充多屏、巨幕、全景三个功能。</aside>
+</section>
+
+<!-- 4 Webspace ② -->
+<section data-original-page="9" class="slide" style="--acc:var(--team)">
+  <div class="kicker">产品线 ① · Web 插件</div>
+  <h2>移植拓展为 Liquid 软件</h2>
+  <div class="row" style="gap:64px;flex:1;min-height:0;margin-top:32px;margin-bottom:32px;align-items:center">
+    <div class="col" style="flex:1;gap:40px;justify-content:center"><div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">01</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:2px;color:var(--acc)">能发给用户</div><div style="display:grid;grid-template-columns:120px 1fr;row-gap:4px;font-size:24px;line-height:1.4;margin-top:10px"><span style="color:var(--dim)">独立插件</span><span style="color:var(--mute)">要另开关掉沙箱的浏览器，只能内部演示</span><span style="color:var(--dim)">并入后</span><span>用 Liquid 内置浏览器，随 PC Beta 分发</span></div></div><div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">02</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:2px">只装一个应用</div><div style="display:grid;grid-template-columns:120px 1fr;row-gap:4px;font-size:24px;line-height:1.4;margin-top:10px"><span style="color:var(--dim)">独立插件</span><span style="color:var(--mute)">插件、启动器、runtime 分开装</span><span style="color:var(--dim)">并入后</span><span>Liquid 安装包里都带了</span></div></div><div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">03</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:2px">入口统一</div><div style="display:grid;grid-template-columns:120px 1fr;row-gap:4px;font-size:24px;line-height:1.4;margin-top:10px"><span style="color:var(--dim)">独立插件</span><span style="color:var(--mute)">功能藏在浏览器插件弹窗里</span><span style="color:var(--dim)">并入后</span><span>地址栏旁两个按钮，和其他功能在一起</span></div></div></div>
+    <div class="col" style="flex:1.7;justify-content:center">
+      <div class="media" style="aspect-ratio:16/10"><img src="media/liquid-browse.png" alt=""><div class="cap">Liquid 内置浏览器</div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">功能做完以后并进了 Liquid，原因有三个。第一，方便发给用户：独立插件要另开一个关掉沙箱的浏览器才能进 XR，涉及权限问题不能上架插件商店只能内部演示。第二，只装一个应用：避免分别装插件、启动器和 runtime。第三，入口统一：原来功能在插件弹窗里，现在是地址栏旁边的两个按钮。并且权限更大，可以配合录制等其他功能</aside>
+</section>
+
+<!-- 复盘 产品线 ① · VITURE Webspace -->
+<section data-original-page="10" class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ① · Web 插件</div>
+  <h2>Web 插件复盘</h2>
+  <div class="row" style="gap:48px;flex:1;min-height:0;margin-top:32px;margin-bottom:32px;align-items:center">
+    <div class="col" style="flex:1.25;gap:40px;justify-content:center">
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">价值</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px;color:var(--acc)">提前打开 WebXR 内容入口</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">复用已有 PC runtime；WebXR 游戏、VR 视频、高斯泼溅可进眼镜，兼容性逐项验证</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">02</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">选最短的实现路径</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">直接用浏览器自带的 WebXR，尽快做到能戴上体验</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">03</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">并入 Liquid 统一维护</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">随 PC Beta 分发，和 Unity 团队合流</div></div>
+    </div>
+    <div class="col" style="flex:1;gap:32px;justify-content:center;padding:40px;border:1px solid #46515f;border-radius:24px;background:var(--panel)">
+      <div>
+        <div style="font-size:24px;color:var(--dim)">下一步</div>
+        <div style="font-size:34px;font-weight:400;margin-top:12px">随 Liquid 正式版发布<span style="font-size:24px;color:var(--mute);margin-left:14px">12–1 月</span></div>
+        <div style="font-size:34px;font-weight:400;margin-top:16px">支持普通 Chrome 进入 XR</div>
+        <div style="font-size:24px;color:var(--mute);margin-top:6px">目前要单独开一个浏览器，只用于内部演示</div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">项目整体复盘，这条路径是主动发现的，提前打开了 WebXR 这个内容入口，也让已有的 PC runtime 多了一类内容。WebXR 游戏、VR 视频、高斯泼溅这类网页内容都有了进眼镜的路径。功能取舍有一个统一的标准，空间化之后要比直连投屏好用，多屏、巨幕、全景都是按它选出来的；第二，选最短的实现路径，新的领域先去找已有的生态或者已经实现的路径；从用户角度出发，尽量减少学习成本和操作步骤，并入liquid统一维护更新</aside>
+</section>
+
+<!-- 章节页 产品线 ② -->
+<section class="slide sect">
+  <div class="xt"><img src="media/viture-wordmark-white.png" alt="VITURE"><svg viewBox="0 0 15 15" fill="none"><path d="M1 1l13 13M14 1L1 14"/></svg><span class="pn">DESKTOP<b>SPACE</b></span></div>
+  <div class="sub">快速做出下一代 XR 办公体验</div>
+  <div class="num"></div>
+  <aside class="notes">第二条产品线：桌面空间 Desktop Space，把整个 Windows 桌面放进眼镜。</aside>
+</section>
+
+<!-- 5h 桌面空间 亮点 -->
+<section data-original-page="12" class="slide" style="--acc:var(--speed)">
+  <h2><img src="media/logo-ds.png" alt="" style="height:1.2em;vertical-align:-0.24em;margin-right:18px;border-radius:22%">新 SpaceWalker：Windows 窗口摆在身边</h2>
+  <div class="row" style="gap:72px;flex:1;margin-top:56px;min-height:0;margin-bottom:64px;align-items:center">
+    <div class="media" style="flex:none;height:100%;aspect-ratio:16/9"><video src="media/sim-ds-3rd.mp4" muted loop playsinline></video><div class="cap">第三人称演示</div></div>
+    <div class="col" style="flex:1;gap:48px;justify-content:center">
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">01</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px;color:var(--acc)">线直连，自启动</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">一根线接眼镜，免配对</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">02</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">窗口空间<br>自由摆放</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">每个窗口单独摆在身边</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">03</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">流畅切换<br>观影、游戏模式</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">全屏视频进巨幕<br>GTA V 全程 90 fps</div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">这个项目是我完成插件后，想尝试直接从桌面进入多屏模式。所以在自主探索调研 SpaceWalker 和 Spacetop 之后，开始尝试实现，两周做到有完整交互的可展示Demo，同时支持3/6dof眼镜。我们优势是，眼镜插线直连直接进入桌面空间。第二，多窗口无限制自由摆放；第三，畅玩游戏：GTA V 跑 290 秒，眼镜里全程 90 帧。视频里演示的是我们进入后在工作/观影/游戏三个模式下自由切换并且相互兼容，</aside>
+</section>
+
+<!-- 5 桌面空间 ① 起点 -->
+<section data-original-page="13" class="slide" style="--acc:var(--speed)">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>和同类产品比</h2>
+  <div style="margin-top:16px;display:flex;flex-direction:column"><div style="display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:0 22px 8px;border-bottom:1px solid var(--line);font-size:20px;color:var(--mute)"><div></div><div>产品</div><div>设备</div><div>连接</div><div>摆放单位</div><div>最多屏数</div></div><div style="display:flex;align-items:baseline;gap:16px;padding:14px 22px 6px"><i style="width:6px;height:20px;border-radius:3px;background:var(--acc);align-self:center;flex:none"></i><b style="font-size:24px;font-weight:600;color:var(--acc)">① 整块屏幕串流到头显</b><span style="font-size:20px;color:var(--mute)">Wi-Fi、USB 都要配对，画面经过视频编码</span></div><div style="display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:5px 22px;border-bottom:1px solid var(--line);font-size:24px"><div style="width:156px;height:54px;border-radius:12px;background:#fafafa;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);flex:none"><img src="media/app-apple.png" alt="" style="max-height:36px;max-width:130px"></div><div style="font-weight:600">Mac Virtual Display</div><div style="color:var(--mute)">Vision Pro</div><div style="color:var(--mute)">Wi-Fi</div><div style="color:var(--mute)">整块屏</div><div style="color:var(--mute)">1</div></div><div style="display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:5px 22px;border-bottom:1px solid var(--line);font-size:24px"><div style="width:156px;height:54px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);flex:none"><img src="media/app-mrlink.png" alt="" style="max-height:33px;max-width:130px"></div><div style="font-weight:600">Mixed Reality Link</div><div style="color:var(--mute)">Quest 3</div><div style="color:var(--mute)">Wi-Fi 或 USB</div><div style="color:var(--mute)">整块屏</div><div style="color:var(--mute)"><span style="color:var(--dim)">未公布</span></div></div><div style="display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:5px 22px;border-bottom:1px solid var(--line);font-size:24px"><div style="width:156px;height:54px;border-radius:12px;background:#0a0a0a;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);flex:none"><img src="media/app-vd.png" alt="" style="max-height:33px;max-width:130px"></div><div style="font-weight:600">Virtual Desktop</div><div style="color:var(--mute)">Quest 3</div><div style="color:var(--mute)">Wi-Fi 或 USB</div><div style="color:var(--mute)">整块屏</div><div style="color:var(--mute)">3</div></div><div style="display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:5px 22px;border-bottom:1px solid var(--line);font-size:24px"><div style="width:156px;height:54px;border-radius:12px;background:#1c0f2e;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);flex:none"><img src="media/app-immersed.png" alt="" style="max-height:33px;max-width:130px"></div><div style="font-weight:600">Immersed</div><div style="color:var(--mute)">Quest 3</div><div style="color:var(--mute)">Wi-Fi 或 USB</div><div style="color:var(--mute)">整块屏</div><div style="color:var(--mute)">5</div></div><div style="display:flex;align-items:baseline;gap:16px;padding:14px 22px 6px"><i style="width:6px;height:20px;border-radius:3px;background:var(--acc);align-self:center;flex:none"></i><b style="font-size:24px;font-weight:600;color:var(--acc)">② 按窗口摆在空间里</b><span style="font-size:20px;color:var(--mute)">只支持指定的笔记本和眼镜</span></div><div style="display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:5px 22px;border-bottom:1px solid var(--line);font-size:24px"><div style="width:156px;height:54px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);flex:none"><img src="media/app-spacetop.png" alt="" style="max-height:42px;max-width:130px"></div><div style="font-weight:600">Spacetop</div><div style="color:var(--mute)">AR 眼镜</div><div style="color:var(--ink)">USB-C</div><div style="color:var(--ink)">单个窗口</div><div style="color:var(--mute)"><span style="color:var(--dim)">未公布</span></div></div><div style="display:flex;align-items:baseline;gap:16px;padding:14px 22px 6px"><i style="width:6px;height:20px;border-radius:3px;background:var(--acc);align-self:center;flex:none"></i><b style="font-size:24px;font-weight:600;color:var(--acc)">③ 电脑造屏，眼镜直接显示</b><span style="font-size:20px;color:var(--mute)">窗口不能单独摆；官方建议游戏 30 fps 以下</span></div><div style="outline:2px solid #ffb547;outline-offset:-2px;border-radius:14px;background:rgba(255,181,71,.08);display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:5px 22px;border-bottom:1px solid var(--line);font-size:24px"><div style="width:156px;height:54px;border-radius:12px;background:#0b0d10;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);flex:none"><img src="media/viture-wordmark-white.png" alt="" style="max-height:18px;max-width:130px"></div><div style="font-weight:600">SpaceWalker PC</div><div style="color:var(--mute)">VITURE 眼镜</div><div style="color:var(--ink)">USB-C</div><div style="color:var(--mute)">整块屏</div><div style="color:var(--mute)">3</div></div><div style="outline:2px solid #ffb547;outline-offset:-2px;border-radius:14px;background:rgba(255,181,71,.08);display:grid;grid-template-columns:156px 1.6fr 1.1fr 1fr 1fr .75fr;gap:24px;align-items:center;padding:14px 22px;font-size:24px;border-radius:20px;background:rgba(255,181,71,.10);margin-top:16px"><div style="width:104px;display:flex;justify-content:center"><img src="media/logo-ds.png" alt="" style="height:40px;border-radius:22%"></div><div style="font-weight:600;color:var(--acc)">新 SpaceWalker</div><div>VITURE 眼镜<br><span style="color:var(--acc);font-weight:600">3DoF、6DoF</span></div><div style="color:var(--acc);font-weight:600">USB-C</div><div style="color:var(--acc);font-weight:600">单个窗口</div><div>按窗口</div></div></div>
+  <div style="font-size:20px;color:var(--dim);margin-top:auto;margin-bottom:32px">数据取自各家官网，2026-12-08 查。Immersed 为 Pro 版。</div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">同类产品分三类。第一类把屏幕串流到头显：Vision Pro 的 Mac Virtual Display、微软的 MR Link、Virtual Desktop、Immersed，连接走 Wi-Fi 或 USB都要配对，画面经过视频编码，屏数有上限。第二类按窗口摆在空间里，只有 Spacetop，但它只支持指定的笔记本和眼镜。第三类是电脑造屏、眼镜直接显示，我们自家的 SpaceWalker PC，USB-C，最多 3 块整屏，官方文档建议游戏在30 帧以下。</aside>
+</section>
+
+<!-- 5b 桌面空间 和 SpaceWalker PC 比 -->
+<section data-original-page="14" class="slide" style="--acc:var(--speed)" data-fr="each .swc>div">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>和 SpaceWalker PC 比</h2>
+  <div class="swc" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:20px;flex:1;min-height:0;margin-top:32px;margin-bottom:40px"><div style="background:var(--panel);border:1px solid #46515f;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0"><div style="font-size:32px;font-weight:600;line-height:1.25;color:var(--acc)">窗口数量无限制</div><div style="font-size:24px;color:var(--mute);line-height:1.4">每个窗口单独摆，拖拽不限范围</div></div>
+<div style="background:var(--panel);border:1px solid #46515f;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0"><div style="font-size:32px;font-weight:600;line-height:1.25;color:var(--acc)">游戏全程 90 fps</div><div style="font-size:24px;color:var(--mute);line-height:1.4">眼镜内连续运行 290 秒</div></div>
+<div style="background:var(--panel);border:1px solid #46515f;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0"><div style="font-size:20px;color:var(--dim);line-height:1.4">新增</div><div style="font-size:32px;font-weight:600;line-height:1.25;color:var(--ink)">Dock 与模式切换</div><div style="font-size:24px;color:var(--mute);line-height:1.4">自定义栏、应用列表<br>办公、观影、游戏三种功能</div></div>
+<div style="background:var(--panel);border:1px solid #46515f;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0"><div style="font-size:20px;color:var(--dim);line-height:1.4">新增</div><div style="font-size:32px;font-weight:600;line-height:1.25;color:var(--ink)">与 Liquid 无缝联动</div><div style="font-size:24px;color:var(--mute);line-height:1.4">网页和桌面在同一副眼镜里切换</div></div>
+<div style="background:var(--panel);border:1px solid #46515f;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0"><div style="font-size:20px;color:var(--dim);line-height:1.4">新增</div><div style="font-size:32px;font-weight:600;line-height:1.25;color:var(--ink)">合成层叠加 WebXR</div><div style="font-size:24px;color:var(--mute);line-height:1.4">桌面上直接叠 WebXR 内容</div></div>
+<div style="background:var(--panel);border:1px solid #46515f;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0"><div style="font-size:20px;color:var(--dim);line-height:1.4">新增</div><div style="font-size:32px;font-weight:600;line-height:1.25;color:var(--ink)">AI 桌宠辅助办公</div><div style="font-size:24px;color:var(--mute);line-height:1.4">Orb 跟随光标、提示与陪伴</div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">和我们自己的 SpaceWalker PC 比。这个 demo 的体验效果已经超出现有的 SpaceWalker。首先是和SpaceWalker PC虚拟屏数量比，桌面空间窗口的数量并没有限制，自由度更高；游戏上，我们换了新驱动 DSVD 后，3A游戏在眼镜里跑全程 90 帧。新增了可自定义的窗口布局、Dock 菜单栏、巨幕沉浸式观影、和 Liquid 的无缝联动、合成层上窗口叠加 WebXR游戏，以及未来可拓展的 AI 桌宠 。这给团队提供了可以戴上眼镜体验的参照，也是自由迭代发散的仓库，过去看起来投入很大的方向，现在可以先做出足以判断价值的原型。</aside>
+</section>
+
+<!-- 6 桌面空间 ② 原型和交互 -->
+<section class="slide" style="--acc:var(--measure)">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>六个功能</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:24px;flex:1;min-height:0;margin-top:32px;margin-bottom:40px"><div style="position:relative;border-radius:20px;overflow:hidden;background:#000;grid-column:span 2"><img src="media/tl2-ds-bar.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)"></div><div style="position:absolute;left:18px;top:16px;font-size:20px;color:var(--acc);font-family:SF,PF;letter-spacing:.06em;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px">01</div><div style="position:absolute;left:26px;right:26px;bottom:20px"><div style="font-size:34px;font-weight:600;line-height:1.25">自定义栏</div><div style="font-size:20px;color:rgba(255,255,255,.72);margin-top:4px">代替任务栏</div></div></div><div style="position:relative;border-radius:20px;overflow:hidden;background:#000;grid-column:span 1"><img src="media/tl2-ds-list.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)"></div><div style="position:absolute;left:18px;top:16px;font-size:20px;color:var(--acc);font-family:SF,PF;letter-spacing:.06em;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px">02</div><div style="position:absolute;left:26px;right:26px;bottom:20px"><div style="font-size:34px;font-weight:600;line-height:1.25">应用列表</div><div style="font-size:20px;color:rgba(255,255,255,.72);margin-top:4px">打开和全览</div></div></div><div style="position:relative;border-radius:20px;overflow:hidden;background:#000;grid-column:span 1"><img src="media/tl2-ds-snap.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 45%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)"></div><div style="position:absolute;left:18px;top:16px;font-size:20px;color:var(--acc);font-family:SF,PF;letter-spacing:.06em;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px">03</div><div style="position:absolute;left:26px;right:26px;bottom:20px"><div style="font-size:34px;font-weight:600;line-height:1.25">网格吸附</div><div style="font-size:20px;color:rgba(255,255,255,.72);margin-top:4px">对齐成格</div></div></div><div style="position:relative;border-radius:20px;overflow:hidden;background:#000;grid-column:span 1"><img src="media/tl2-ds-gesture.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)"></div><div style="position:absolute;left:18px;top:16px;font-size:20px;color:var(--acc);font-family:SF,PF;letter-spacing:.06em;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px">04</div><div style="position:absolute;left:26px;right:26px;bottom:20px"><div style="font-size:34px;font-weight:600;line-height:1.25">触控板手势</div><div style="font-size:20px;color:rgba(255,255,255,.72);margin-top:4px">三指移动，四指推拉</div></div></div><div style="position:relative;border-radius:20px;overflow:hidden;background:#000;grid-column:span 1"><img src="media/tl2-ds-game.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 60%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)"></div><div style="position:absolute;left:18px;top:16px;font-size:20px;color:var(--acc);font-family:SF,PF;letter-spacing:.06em;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px">05</div><div style="position:absolute;left:26px;right:26px;bottom:20px"><div style="font-size:34px;font-weight:600;line-height:1.25">游戏模式</div><div style="font-size:20px;color:rgba(255,255,255,.72);margin-top:4px">四周自动全黑</div></div></div><div style="position:relative;border-radius:20px;overflow:hidden;background:#000;grid-column:span 2"><img src="media/tl2-ds-cinema.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)"></div><div style="position:absolute;left:18px;top:16px;font-size:20px;color:var(--acc);font-family:SF,PF;letter-spacing:.06em;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px">06</div><div style="position:absolute;left:26px;right:26px;bottom:20px"><div style="font-size:34px;font-weight:600;line-height:1.25">巨幕</div><div style="font-size:20px;color:rgba(255,255,255,.72);margin-top:4px">全屏视频单独成一块板</div></div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">整体功能分六块。自定义栏代替系统任务栏；应用列表用来打开应用和提供常用组件；窗口拖动时按网格吸附，有对齐线；触控板三指移动画布、四指推拉远近；开游戏时四周自动全黑；视频全屏会单独变成一块巨幕。</aside>
+</section>
+
+<!-- 6a 桌面空间 视觉设计 -->
+<section data-original-page="16" class="slide" style="--acc:var(--speed)" data-fr="each :scope>div>div[style*=&quot;border-radius:18px&quot;]">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>玻璃界面与巨幕</h2>
+  <div style="display:flex;gap:32px;margin-top:24px;flex:1;min-height:0;margin-bottom:32px">
+    <div style="flex:1.15;min-width:0;border-radius:20px;background:var(--panel);border:2px solid #46515f;overflow:hidden;display:flex;flex-direction:column">
+      <div class="media" style="height:330px;flex:none;margin:24px 24px 0"><img src="media/p-ds-glass-halo.jpg" alt="玻璃界面"></div>
+      <div style="padding:22px 26px 24px;display:flex;flex-direction:column;gap:12px;flex:1">
+        <div style="display:flex;align-items:baseline;gap:16px"><span style="font-size:34px;font-weight:600">玻璃界面的层次与可读性</span></div>
+        <div style="font-size:24px;line-height:1.5;color:#c3cbd5"><span style="color:var(--dim)">做法　</span>以半透明材质建立面板层次</div>
+        <div style="font-size:24px;line-height:1.5"><span style="color:var(--dim)">新增　</span><b style="color:var(--acc)">背景模糊透出</b> · 边缘折射与亮边<br>迎光高光 · 淡彩光晕</div>
+        <div style="font-size:24px;line-height:1.4"><span style="color:var(--dim)">依据　</span><a href="https://doi.org/10.1080/00140139.2020.1758348" style="color:var(--mute);margin-right:22px;white-space:nowrap" target="_blank" rel="noopener" onclick="event.stopPropagation()">Ergonomics 2020 ↗</a><a href="https://developer.apple.com/design/human-interface-guidelines/materials" style="color:var(--mute);margin-right:22px;white-space:nowrap" target="_blank" rel="noopener" onclick="event.stopPropagation()">Apple HIG ↗</a><a href="https://ieeexplore.ieee.org/document/9585867/" style="color:var(--mute);margin-right:22px;white-space:nowrap" target="_blank" rel="noopener" onclick="event.stopPropagation()">ISMAR 2021 ↗</a></div>
+        <div style="font-size:24px;line-height:1.5;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)"><span style="color:var(--dim)">结果　</span>栏和应用面板改成玻璃，白底文字对比度 <b style="color:var(--acc)">7.3 : 1</b></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:0;border-radius:20px;background:var(--panel);border:2px solid #46515f;overflow:hidden;display:flex;flex-direction:column">
+      <div style="height:330px;margin:24px 24px 0;border-radius:20px;flex:none;background:#0b0d10;overflow:hidden"><img src="media/p-ds-cinema.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div style="padding:22px 26px 24px;display:flex;flex-direction:column;gap:12px;flex:1">
+        <div style="display:flex;align-items:baseline;gap:16px"><span style="font-size:34px;font-weight:600">视频全屏卡 1.7 秒</span></div>
+        <div style="font-size:24px;line-height:1.5;color:#c3cbd5"><span style="color:var(--dim)">原因　</span>日志显示程序和系统的原地放大来回抢了 3&nbsp;次</div>
+        <div style="font-size:24px;line-height:1.5;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)"><span style="color:var(--dim)">结果　</span>参考 Liquid 巨幕，视频单独成一块板</div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">其中视觉部分进行了独特设计。玻璃界面展示了透出面板背后的内容，边缘折射和亮边，迎光的高光，面板后的光晕。根据相关研究显示，模糊加半透明的底最利于复杂背景上的文字可读，〔点一下〕第二个是实现功能后需要对性能进行优化，比如视频全屏会卡 1.7 秒，日志看出是程序和系统来回抢了三次，于是参考 Liquid 的巨幕的经验，把视频单独做成一块板。</aside>
+</section>
+
+<!-- 6c 桌面空间 性能和驱动 -->
+<section data-original-page="17" class="slide" style="--acc:var(--measure)">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>新驱动 DSVD：省掉一步系统截屏</h2>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:100px"><div style="flex:1;display:flex;align-self:center"><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><b style="font-size:28px;color:var(--ink)">游戏和窗口</b></div></div><div style="flex:none;font-size:28px;color:var(--mute);align-self:center">→</div><div style="flex:1;display:flex;align-self:center"><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><b style="font-size:28px;color:var(--ink)">系统合成</b></div></div><div style="flex:none;font-size:28px;color:var(--mute);align-self:center">→</div><div style="flex:3.2;min-width:0;display:flex;flex-direction:column;gap:16px;position:relative;padding:58px 18px 18px;border:1.5px dashed rgba(255,181,71,.6);border-radius:20px"><div style="position:absolute;left:18px;right:18px;top:14px;display:flex;align-items:baseline;gap:16px"><b style="font-size:28px;font-weight:600;color:var(--acc)"><span style="color:var(--mute);font-weight:400">区别：</span>每帧整屏拷贝　2 次 → 1 次</b></div><div style="display:flex;gap:12px;align-items:stretch"><div style="flex:none;width:64px;font-size:24px;font-weight:600;color:#ff7a6b;align-self:center">之前</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid #ff7a6b;background:rgba(255,122,107,.10)"><b style="font-size:28px;color:#ff7a6b">现成的驱动</b><span style="font-size:20px;color:var(--mute)">画面不交出来</span></div><div style="flex:none;font-size:28px;color:var(--mute);align-self:center">→</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid #ff7a6b;background:rgba(255,122,107,.10)"><b style="font-size:28px;color:#ff7a6b">系统截屏</b><span style="font-size:20px;color:var(--mute)">截屏和程序各拷 1 次</span></div></div><div style="display:flex;gap:12px;align-items:stretch"><div style="flex:none;width:64px;font-size:24px;font-weight:600;color:var(--acc);align-self:center">现在</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid var(--acc);background:rgba(255,181,71,.12)"><b style="font-size:28px;color:var(--acc)">DSVD</b><span style="font-size:20px;color:var(--mute)">拷 1 次，程序直接用</span></div></div></div><div style="flex:none;font-size:28px;color:var(--mute);align-self:center">→</div><div style="flex:1;display:flex;align-self:center"><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><b style="font-size:28px;color:var(--ink)">桌面空间</b></div></div><div style="flex:none;font-size:28px;color:var(--mute);align-self:center">→</div><div style="flex:1;display:flex;align-self:center"><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 10px;border-radius:20px;text-align:center;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><b style="font-size:28px;color:var(--ink)">眼镜</b></div></div></div>
+  <div class="rstat" style="margin-top:70px;margin-bottom:48px"><div class="stat"><div class="v" style="color:var(--acc)">90<em>fps</em></div><div class="l">GTA V 眼镜内，290 秒全程</div></div><div class="stat"><div class="v"><span style="font-size:28px;color:var(--dim);margin-right:14px;letter-spacing:0">1057 →</span>152<em>MB</em></div><div class="l">游戏模式下程序显存</div></div><div class="stat"><div class="v"><span style="font-size:28px;color:var(--dim);margin-right:14px;letter-spacing:0">3.8% →</span>0.7%</div><div class="l">卡顿时段占比</div></div><div class="stat"><div class="v">−840<em>MB</em></div><div class="l">整块显卡少占的显存</div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">接下来是对驱动的性能，体验过程中卡顿的原因是虚拟屏需要被驱动进行多次拷贝。之前用现成的 SpaceWalker PC 驱动，画面只能用系统截屏把整屏截图、拷一份，占用显存。现在修改后的驱动 DSVD，可以直接把画面交给桌面空间，只传变化的区域，省掉了系统截屏这一步，少存一张约 250 MB 的整屏画面。它基于微软开源的虚拟显示驱动示例，出问题时会自动退回现成的驱动。结果是 GTA V 跑 290 秒全程 90 帧；优化后的游戏模式下程序显存从 1057 降到 152 MB，整块显卡少占约 840 MB；卡顿时段从 3.8% 降到 0.7%。</aside>
+</section>
+
+<!-- 6e 桌面空间 接下来 -->
+<section class="slide" style="--acc:var(--speed)">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>进行中：桌宠 Orb</h2>
+  <div class="row" style="gap:48px;flex:1;min-height:0;margin-top:24px;margin-bottom:32px;align-items:center">
+    <div class="col" style="flex:none;width:1180px;gap:16px">
+      <div class="media" style="aspect-ratio:1920/548"><video src="media/orb-old-row.mp4" muted loop playsinline></video><div class="cap" style="bottom:auto;top:12px;left:12px">旧版 · 自带护目镜</div></div>
+      <div class="media" style="aspect-ratio:8/5"><video src="media/orb-live-edited.mp4" data-full="media/orb-live-edited.mp4" muted loop playsinline style="object-position:center"></video></div>
+    </div>
+    <div class="col" style="flex:1;gap:24px;min-width:0;justify-content:center">
+      <div><div style="font-size:120px;font-weight:300;line-height:1;color:var(--acc);font-family:SF,PF">14</div><div style="font-size:28px;color:var(--mute);margin-top:8px">个动画，两版共用</div></div>
+      <div style="height:1px;background:var(--line)"></div>
+      <div style="display:flex;gap:16px;align-items:baseline"><b style="font-size:28px;flex:none;width:64px;color:var(--mute);font-weight:400">行为</b><span style="font-size:28px;line-height:1.4">走、滚、躲到窗口后探头</span></div>
+      <div style="display:flex;gap:16px;align-items:baseline"><b style="font-size:28px;flex:none;width:64px;color:var(--mute);font-weight:400">反馈</b><span style="font-size:28px;line-height:1.4">6 种表情，3 个声音</span></div>
+      <div style="font-size:20px;color:var(--dim)">源自 Godot 颈环版 · 已合入 dev</div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">接下来是还在做到，先说 Orb桌宠，最早是是为了验证 Godot 加 OpenXR 做的，现在变成桌面空间里的 3D 形象。Orb 会在窗口之间走动，爬到窗口边上、躲在角上探头，也会回到 Dock，被点击时有反馈，戴的是 VITURE 眼镜。右上是新版的动作表，护目镜换成了 VITURE 眼镜。有 6 种表情和 3 个声音。下周计划加入vonder的ai语音功能进行测试</aside>
+</section>
+
+<!-- 6f 桌面空间 桌宠 Orb -->
+
+
+<!-- 复盘 产品线 ② · 桌面空间 -->
+<section data-original-page="20" class="slide retro" style="--acc:var(--speed)" data-fr="each .row>.col">
+  <div class="kicker">产品线 ② · 桌面空间</div>
+  <h2>桌面空间复盘</h2>
+  <div class="row" style="margin-top:56px;align-items:flex-start">
+    <div class="col" style="flex:1">
+      <div class="sec" style="color:var(--measure)">产品价值与经验</div>
+      <ul class="l" style="--acc:var(--measure)">
+        <li>让窗口脱离桌面限制，拖进真实空间</li>
+        <li>参考 PC 桌面美化工具的设计思路<small>Seelen UI、PowerToys FancyZones</small></li>
+        <li>先用现成方案做到可体验，验证后再做底层</li>
+      </ul>
+    </div>
+    <div style="width:1px;background:var(--line)"></div>
+    <div class="col" style="flex:1">
+      <div class="sec" style="color:var(--judge)">下一步</div>
+      <ul class="l" style="--acc:var(--judge)">
+        <li>0.9.1 在 Liquid 中确定入口<small>12–1 月</small></li>
+        <li>Orb 上机打磨，吸附加网格布局</li>
+      </ul>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">桌面空间的复盘。这个仓库已经有4位同事在开发发散了4个分支。方法论每天自己戴着用，哪里别扭改哪里；其中很重要的一条是跨品类找参考，除了虚拟桌面，也看 PC 上的桌面美化工具也可以挑对我们有用的设计思路；先用现成的方案把交互做到能体验，验证过了再投入底层，换成新驱动 DSVD 后，游戏模式下程序显存从 1057 降到 152 MB。</aside>
+</section>
+
+<!-- 章节页 产品线 ③ -->
+<section class="slide sect">
+  <div class="xt"><img src="media/viture-wordmark-white.png" alt="VITURE"><svg viewBox="0 0 15 15" fill="none"><path d="M1 1l13 13M14 1L1 14"/></svg><span class="pn">VITRINE</span></div>
+  <div class="sub">把模型查看带进设计师的工作流程</div>
+  <div class="num"></div>
+  <aside class="notes">第三条产品线：Vitrine，建模软件里的修改实时同步到眼镜里。</aside>
+</section>
+
+<!-- 7h Vitrine 亮点 -->
+<section class="slide" style="--acc:var(--judge)">
+  <h2><img src="media/logo-vitrine.png" alt="" style="height:1.2em;vertical-align:-0.24em;margin-right:18px;border-radius:22%">Vitrine：建模软件旁边的立体视图</h2>
+  <div class="row" style="gap:72px;flex:1;min-height:0;margin-top:56px;margin-bottom:64px;align-items:center">
+    <div class="media" style="flex:none;height:100%;aspect-ratio:16/9"><video src="media/sim-splat-penguin.mp4" muted loop playsinline></video><div class="cap">从 Vitrine 窗口捏出高斯泼溅</div></div>
+    <div class="col" style="flex:1;gap:48px;justify-content:center">
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">01</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px;color:var(--acc)">边建模边预览</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">模型改了，眼镜里跟着变</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">02</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">轻量，可见键盘</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">AR 眼镜，能戴几小时</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">03</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">接入 3+ 款<br>专业软件</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">Rhino、Grasshopper、Blender<br>另接 Meshy</div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">Vitrine 最早是 David 提出的思路，结合我建筑设计学的背景：做一个软件去接 Blender、Rhino 等软件，后期移植到网页版，再结合合成层做到边编辑边在空间里看。首先它可以，边建模边预览，不需要脱离原来的建模软件；第二，轻量，可见键盘，能长时间戴。第三，可接三款以上软件：Rhino、Grasshopper、Blender 都有原生插件，后期可以适配更多的专业软件</aside>
+</section>
+
+<!-- 8a Vitrine 演示：桌面空间 + Blender -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ③ · Vitrine</div>
+  <h2>演示：Meshy 一键进眼镜</h2>
+  <div class="media contain" style="flex:1;min-height:0;margin-top:24px;margin-bottom:32px"><video src="media/meshy-gen.mp4" data-full="media/meshy-gen.mp4" muted loop playsinline></video><span class="vfull">▶ 点击放大</span></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">这段演示的是和 AI 建模平台 Meshy 打通：在 Meshy 网页上制作模型，点「View in Vitrine」，模型放进眼镜，可以用手去自由交互</aside>
+</section>
+
+<!-- 7 Vitrine ① -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ③ · Vitrine</div>
+  <h2>和同类产品比</h2>
+  <div style="margin-top:24px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 22px 14px;display:flex;flex-direction:column;gap:10px"><div><b style="font-size:24px;font-weight:600;color:var(--acc)">① 1:1 沉浸评审</b><div style="font-size:24px;margin-top:4px"><span style="color:var(--mute);margin-right:12px">问题</span>要戴头显走进模型，建模时用不上</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-arkio.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Arkio</b><span style="font-size:20px;color:var(--mute)">Quest 3</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>桌面插件导出后导入</div></div><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-resolve.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Resolve</b><span style="font-size:20px;color:var(--mute)">Quest</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>经 BIM 格式转换，间接</div></div></div></div><div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 22px 14px;display:flex;flex-direction:column;gap:10px"><div><b style="font-size:24px;font-weight:600;color:var(--acc)">② 现场施工 AR</b><div style="font-size:24px;margin-top:4px"><span style="color:var(--mute);margin-right:12px">问题</span>面向工地施工，不是给建模时用的</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-fologram.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Fologram</b><span style="font-size:20px;color:var(--mute)">HoloLens 2 · Quest 3</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>Rhino / GH 插件实时串流</div></div></div></div><div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 22px 14px;display:flex;flex-direction:column;gap:10px"><div><b style="font-size:24px;font-weight:600;color:var(--acc)">③ 头显里建模</b><div style="font-size:24px;margin-top:4px"><span style="color:var(--mute);margin-right:12px">问题</span>要离开原来的建模软件和键鼠</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-mindesk.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Mindesk</b><span style="font-size:20px;color:var(--mute)">PC VR</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>Rhino 插件双向联动</div></div><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-gravitysketch.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Gravity Sketch</b><span style="font-size:20px;color:var(--mute)">Quest</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>导出文件再导入，手动往返</div></div></div></div><div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 22px 14px;display:flex;flex-direction:column;gap:10px"><div><b style="font-size:24px;font-weight:600;color:var(--acc)">④ 空间第二屏：边建模边看</b><div style="font-size:24px;margin-top:4px"><span style="color:var(--mute);margin-right:12px">问题</span>只在 Vision Pro 上，各只接一款软件</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-onshape.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Onshape Vision</b><span style="font-size:20px;color:var(--mute)">Vision Pro</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>即时同步，只接 Onshape</div></div><div style="min-width:0"><div style="height:136px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)"><img src="media/rx-axys.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-size:24px;font-weight:600">Axys</b><span style="font-size:20px;color:var(--mute)">Vision Pro</span></div><div style="font-size:20px;color:var(--ink,#e8eaed);white-space:nowrap"><span style="color:var(--acc);margin-right:10px">模型导入</span>Rhino 8 插件，面向机械臂打印</div></div></div></div></div><div style="display:flex;align-items:center;gap:24px;padding:14px 24px;font-size:24px;border-radius:20px;background:rgba(255,181,71,.10);margin-top:16px"><img src="media/logo-vitrine.png" alt="" style="height:44px;border-radius:22%"><b style="font-weight:600;color:var(--acc)">Vitrine</b><span>做第 ④ 类，放到 AR 眼镜上：看得见键盘，不离开建模软件</span><span style="margin-left:auto;font-size:24px"><span style="color:var(--acc);margin-right:10px">模型导入</span>Rhino、GH、Blender 插件实时同步</span></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">调研同类产品。1.做 1:1 沉浸评审的，要戴头显走进模型，建模时用不上；2.做现场施工 AR 的，面向工地，需要专门定位；3.在头显里建模的，需要离开原来的建模软件和键鼠；4是边建模边看，只在 Vision Pro 上有类似的，但只接一款软件。AR 眼镜上还没有人做，Vitrine 做的是这一块。</aside>
+</section>
+
+<!-- 10a Vitrine 界面设计 -->
+<section data-original-page="25" class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ③ · Vitrine</div>
+  <h2>PC 端界面设计</h2>
+  <div class="row" style="margin-top:24px;gap:32px;min-height:0;margin-bottom:36px;align-items:stretch">
+    <div class="col" style="flex:1.65;gap:24px;padding:24px;border:1px solid #46515f;border-radius:24px;background:var(--panel)">
+      <div class="anno" style="flex:1;min-height:0;display:flex;align-items:center"><img src="media/d-vit-main.png" alt=""><div class="pin" style="left:22.5%;top:5%">1</div><div class="pin" style="left:78.5%;top:5%">2</div><div class="pin" style="left:24%;top:24%">3</div><div class="pin" style="left:24%;top:76%">4</div><div class="pin" style="left:64%;top:81.5%">5</div><div class="pin" style="left:96.5%;top:8.5%">6</div><div class="pin" style="left:12%;top:95%">7</div></div>
+      <div class="legend2 lg4" style="flex:none"><div><i>1</i><span>打开 · 实时同步</span></div><div><i>2</i><span>在眼镜中查看</span></div><div><i>3</i><span>模型信息</span></div><div><i>4</i><span>真实尺寸</span></div><div><i>5</i><span>底部工具条</span></div><div><i>6</i><span>设置</span></div><div><i>7</i><span>状态栏</span></div></div>
+    </div>
+    <div class="col" style="flex:1;gap:16px;min-width:0">
+      <div class="media" style="flex:1;min-height:0"><video src="media/vitrine-rhino.mp4" muted loop playsinline></video><div class="cap">Rhino 联动 · 手势</div></div>
+      <div class="media" style="flex:1;min-height:0"><video src="media/vitrine-live.mp4" muted loop playsinline></video><div class="cap">Blender 实时联动</div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">这一页是 Vitrine 的 PC 端界面，左侧显示模型的真实信息和尺寸，右上最明显的按键一键在眼镜中查看。右边两段是实际联动软件：在Rhino 操作改变模型，和 Blender 实时播放骨骼动画。</aside>
+</section>
+
+<!-- 8b Vitrine 过程 -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">产品线 ③ · Vitrine</div>
+  <h2>四处打磨</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;margin-top:24px;flex:1;min-height:0;margin-bottom:40px"><div style="border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;min-height:0"><div style="flex:none;height:100%;aspect-ratio:3/2;position:relative;overflow:hidden;background:#0b0d10"><div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:2px;background:#000"><div style="flex:1;min-height:0;background:#000"><img src="media/p-vit-styles-dark.png" alt="" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block"></div><div style="flex:1;min-height:0"><img src="media/p-vit-parity-dark.png" alt="" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block"></div></div></div><div style="flex:1;min-width:0;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px"><div style="font-size:28px;font-weight:600;line-height:1.25">网页版、Unity 版<br>画面一致</div><div style="font-size:24px;line-height:1.4;color:var(--acc);font-weight:600">网页版已上线</div></div></div><div style="border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;min-height:0"><div style="flex:none;height:100%;aspect-ratio:3/2;position:relative;overflow:hidden;background:#0b0d10"><video src="media/p-vit-gesture.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="flex:1;min-width:0;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px"><div style="font-size:28px;font-weight:600;line-height:1.25">转动模型的手势</div><div style="font-size:24px;line-height:1.4;color:var(--acc);font-weight:600">网页版和 PC 版<br>手势一致</div></div></div><div style="border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;min-height:0"><div style="flex:none;height:100%;aspect-ratio:3/2;position:relative;overflow:hidden;background:#0b0d10"><video src="media/p-vit-splat.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="flex:1;min-width:0;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px"><div style="font-size:28px;font-weight:600;line-height:1.25">高斯泼溅模型</div><div style="font-size:24px;line-height:1.4;color:var(--acc);font-weight:600">57.8 万点约 90 fps</div></div></div><div style="border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;min-height:0"><div style="flex:none;height:100%;aspect-ratio:3/2;position:relative;overflow:hidden;background:#0b0d10"><video src="media/p-vit-meshy.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></div><div style="flex:1;min-width:0;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px"><div style="font-size:28px;font-weight:600;line-height:1.25">接入 AI 建模网站</div><div style="font-size:24px;line-height:1.4;color:var(--acc);font-weight:600">313 万面 0.85 秒读完</div></div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">Vitrine 做的过程中有很多额外加的功能。第一个是移植网页版，画面需要保持和 Unity 版一致，统一色调、环境光、阴影和贴图，第二个是转动模型的手势如何做的丝滑有惯性，并保持逻辑和多样化的交互动作。第三个是高斯泼溅：接入开源渲染器，改成一次绘制画两只眼。第四个是接 Meshy 这类 AI 建模网站：在官网里捕捉模型文件一键导入模型送进眼镜，</aside>
+</section>
+
+<!-- 8 Vitrine ② -->
+<section class="slide" style="--acc:var(--team)">
+  <div class="kicker">产品线 ② + ③</div>
+  <h2>桌面空间 + Vitrine：两条线合在一起</h2>
+  <div class="row" style="gap:72px;flex:1;min-height:0;margin-top:24px;margin-bottom:32px;align-items:center">
+    <div class="media" style="flex:none;height:100%;aspect-ratio:16/9"><video src="media/sim-dsv-3rd.mp4" muted loop playsinline></video></div>
+    <div class="col" style="flex:1;gap:48px;justify-content:center">
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">01</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px;color:var(--acc)">Blender 开在<br>桌面空间里</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">窗口和模型在同一个空间</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">02</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">模型从窗口里<br>捏出来</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">停在窗口前面</div></div>
+      <div><div style="font-size:24px;color:var(--dim);font-family:SF,PF">03</div><div style="font-size:44px;font-weight:600;line-height:1.25;margin-top:4px">Blender 里改<br>眼镜里跟着变</div><div style="font-size:24px;line-height:1.4;color:var(--mute);margin-top:10px">姿势、动画实时同步</div></div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">两条产品结合在一起：实现了桌面空间里用 Blender工作的时候，Vitrine 可以实时预览模型动画，全流程都在眼镜中实现。在 Blender 里修改、切换动作，眼镜里的模型同一帧跟着变；可以最大程度辅助设计师保留熟悉的工具和操作方式，同时获得实时、多角度查看三维模型的能力。我们已经询问过设计师同事，发现和三维查看相比动画工作更需要实时、多角度观察</aside>
+</section>
+
+<!-- 复盘 产品线 ③ · Vitrine -->
+<section class="slide retro" style="--acc:var(--judge)" data-fr="each .row>.col">
+  <div class="kicker">产品线 ③ · Vitrine</div>
+  <h2>Vitrine 复盘</h2>
+  <div class="row" style="margin-top:56px;align-items:flex-start">
+    <div class="col" style="flex:1">
+      <div class="sec" style="color:var(--measure)">产品价值与经验</div>
+      <ul class="l" style="--acc:var(--measure)">
+        <li>以真实比例呈现三维模型，修改时实时查看</li>
+        <li>接入用户已在使用的软件和网站</li>
+        <li>请工业设计同事上手体验，按反馈定重点<small>K 动画这类任务需要实时、多角度看</small></li>
+      </ul>
+    </div>
+    <div style="width:1px;background:var(--line)"></div>
+    <div class="col" style="flex:1">
+      <div class="sec" style="color:var(--judge)">下一步</div>
+      <ul class="l" style="--acc:var(--judge)">
+        <li>v1.0 对外发布<small>12–1 月</small></li>
+        <li>手感参数在眼镜上完成调校</li>
+        <li>多人同看<small>手机从各自位置看同一个模型</small></li>
+      </ul>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">Vitrine 的复盘。新的内容类型先接入开源方案，在眼镜上验证，比如高斯泼溅；接入用户已经在用的软件和网站，包括 Rhino、Grasshopper、Blender 和 Meshy 这类 AI 建模网站。下一步三件事：v1.0 对外发布；手感数值戴着眼镜调完；做多人同看。方法论里新加的一条：我们请工业设计的同事实际体验并给反馈。有些任务不需要三维查看，但像 K 动画这样的工作确实需要实时、多角度观察，这是初步依据，还不能说明需求有多广。下一步是让更多目标用户在真实任务里用，看哪些环节改善了、哪些功能很少用、还解决不了什么，再定投入重点。</aside>
+</section>
+
+<!-- 章节页 小游戏 -->
+<section class="slide sect">
+  <div class="xt"><img src="media/viture-wordmark-white.png" alt="VITURE"><svg viewBox="0 0 15 15" fill="none"><path d="M1 1l13 13M14 1L1 14"/></svg><span class="pn">GAME</span></div>
+  <div class="sub">小游戏 demo</div>
+  <div class="num"></div>
+  <aside class="notes">三条产品线之外，还做了一批小游戏 demo。</aside>
+</section>
+
+<!-- 12 小游戏 1/2 -->
+<section class="slide" data-fr="each .gplay>.gp">
+  <div class="kicker">&nbsp;</div>
+  <h2>小游戏 demo <span style="color:var(--dim);font-size:.6em;font-weight:400">1 / 2</span></h2>
+  <div class="gplay">
+    <div class="gp"><div class="v"><video src="media/g-skyvine.mp4" data-full="media/g-skyvine.mp4" muted loop playsinline></video><span class="vfull">▶ 点击放大</span></div><div class="tx"><div class="t">悬园 Skyvine<small>桌面 AR 塔防</small></div><p>拉藤连起浮岛才能种植物，植物自动开火守住母核。</p></div></div>
+    <div class="gp"><div class="v"><video src="media/g-starbrew.mp4" muted loop playsinline></video></div><div class="tx"><div class="t">观星炉 Starbrew<small>空间卡牌 · AI 自动通关</small></div><p>把手里的数字牌投进星炉，凑出配方得分。分数过线进下一关。</p></div></div>
+    <div class="gp"><div class="v"><video src="media/g-axe.mp4" muted loop playsinline></video></div><div class="tx"><div class="t">飞斧消消乐<small>眼镜里扔斧子</small></div><p>挥手把斧子扔向贴满盾牌的立方体，砸中的盾和相连的一起消掉。消够了，立方体缩小一圈。</p></div></div>
+    <div class="gp"><div class="v"><video src="media/g-swarm.mp4" muted loop playsinline></video></div><div class="tx"><div class="t">萤群 Swarm<small>WebXR 鱼群</small></div><p>手里一点光，鱼群跟着游。带它们吃光点长大，暗影来捕食时捏住，鱼群抱成一团。</p></div></div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">三条产品线之外，还有一批小游戏 demo，每个从想法到能玩都在几天到两周内，产品线里的一部分交互最早是在这些 demo 里试出来的。这一页四款，点一下出一款：悬园 Skyvine 是桌面 AR 塔防，做过两轮外部测试，点视频可以放大看。它是我第一个用 AI 生成资产做的游戏，模型全部由 Meshy 生成，是对「AI 生成资产做游戏」这个方向的探索，做法后来整理成了知识分享；观星炉 Starbrew 是空间卡牌，用 AI 自动通关当测试；飞斧消消乐是在眼镜里挥手扔斧子；萤群 Swarm 是 WebXR 的鱼群，前面讲插件用法时演示的就是它。</aside>
+</section>
+
+<!-- 12 小游戏 2/2 -->
+<section class="slide" data-fr="each .gplay>.gp">
+  <div class="kicker">&nbsp;</div>
+  <h2>小游戏 demo <span style="color:var(--dim);font-size:.6em;font-weight:400">2 / 2</span></h2>
+  <div class="gplay">
+    <div class="gp"><div class="v"><video src="media/g-palm.mp4" muted loop playsinline></video></div><div class="tx"><div class="t">掌心气象台<small>WebXR 手势沙盘</small></div><p>手掌朝下悬在小岛上就下雨，荒岛变绿。捏住倒岩浆，岩浆遇水变成石头。</p></div></div>
+    <div class="gp"><div class="v"><video src="media/g-starclash-live10.mp4" muted loop playsinline data-full="media/starclash-full-live10.mp4"></video><span class="vfull">▶ 实机 + 宣传片 1:17</span></div><div class="tx"><div class="t">星轨对决 Star Clash<small>WebXR 联机卡牌 · 线上可玩</small></div><p>两个人隔着桌上的棋盘对战。把牌放到棋盘上召唤单位，单位自己往前打。</p></div></div>
+    <div class="gp"><div class="v"><video src="media/g-neon.mp4" muted loop playsinline></video></div><div class="tx"><div class="t">霓虹雷霆 Neon Strike<small>WebXR 弹幕射击</small></div><p>移动战机躲子弹，自动开火，危急时放炸弹清屏。</p></div></div>
+    <div class="gp"><div class="v"><video src="media/g-pixel.mp4" muted loop playsinline></video></div><div class="tx"><div class="t">像素村落 Pixel Village<small>WebXR 体素沙盘</small></div><p>太行山里的石头村，28 个村民按职业和日程过日子，四季轮换。</p></div></div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">第二页四款都是 WebXR，电脑上的 Chrome 直接进眼镜，不用打包和安装：掌心气象台是手势沙盘，手掌悬在小岛上就下雨；星轨对决是联机卡牌，线上可玩，点一下视频可以放大看 1 分 07 秒的完整宣传片；霓虹雷霆是弹幕射击；像素村落是体素沙盘，28 个村民按职业和日程生活。</aside>
+</section>
+
+<!-- 复盘 小游戏 -->
+<section class="slide retro" style="--rg:22px;--rm:34px;--rf:28px;--acc:var(--speed)" data-fr="each .row>.col">
+  <div class="kicker">&nbsp;</div>
+  <h2>小游戏复盘</h2>
+  <div class="row" style="margin-top:56px;align-items:flex-start">
+    <div class="col" style="flex:1">
+      <div class="sec" style="color:var(--measure)">产品价值与经验</div>
+      <ul class="l" style="--acc:var(--measure)">
+        <li>实践 AI 生成游戏的完整流程</li>
+        <li>以 AI 自动通关作为测试</li>
+        <li>采用 WebXR，省去打包与安装</li>
+        <li>AI 生成的模型，骨骼和动画需要单独处理<small>用 Blender 脚本搭骨、蒙皮、做动画</small></li>
+      </ul>
+    </div>
+    <div style="width:1px;background:var(--line)"></div>
+    <div class="col" style="flex:1">
+      <div class="sec" style="color:var(--judge)">下一步</div>
+      <ul class="l" style="--acc:var(--judge)">
+        <li>确认上架情况</li>
+        <li>成熟交互沉淀到产品线<small>对标 visionOS</small></li>
+        <li>补全颈环性能边界文档</li>
+      </ul>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">小游戏的复盘。一共 8 款，每款从想法到能玩是几天到两周，其中 5 款用 WebXR。方法四条。第一，用小型 demo 练习快速原型，每款从想法到能玩是几天到两周，Skyvine 还做过两轮外部测试。第二，让 AI 自动通关当测试：Skyvine 在编辑器里自动游玩，4 倍速大约 14 分钟打完三周目 30 波，观星炉也是同样的做法。第三，后面 5 款用 WebXR 做，电脑上的 Chrome 直接进眼镜，省掉了打包和安装，星轨对决在线上可以玩。第四，AI 生成的模型拿来以后，骨骼和动画要单独处理：生成的模型不带骨骼和蒙皮，我用 Blender 脚本搭骨、蒙皮、做关键帧，一个文件导出多段动画，权重按测量结果一轮一轮修正，这部分已经整理成那场知识分享。下一步三件事：确认上架；把成熟的交互沉淀进产品线，整理成统一的交互规范；补完颈环性能边界文档。</aside>
+</section>
+
+<!-- 9 其他项目 -->
+<section data-original-page="33" class="slide">
+  <div class="kicker">沉淀</div>
+  <h2>交付、专利与分享</h2>
+  <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1.5fr 1fr;gap:24px;margin-top:24px;flex:1;min-height:0;margin-bottom:40px"><div style="grid-column:span 4;position:relative;border-radius:20px;overflow:hidden;background:#000;min-height:0"><video src="media/s2d.mp4" data-full="media/s2d.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video><div style="position:absolute;left:0;right:0;bottom:0;padding:72px 32px 28px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:28px;font-weight:600;line-height:1.25;pointer-events:none">S2D · AI 眼镜 + 戒指</div></div>
+<div style="grid-column:span 4;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0"><div style="font-size:72px;line-height:1.1;font-family:SF,PF;color:var(--ink);white-space:nowrap">3</div><div style="font-size:24px;line-height:1.4;color:var(--mute)">专利交底书</div></div>
+<div style="grid-column:span 4;position:relative;border-radius:20px;overflow:hidden;background:#000;min-height:0"><video src="media/meshy-photo.mp4" data-full="media/meshy-photo.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:contain;display:block"></video><div style="position:absolute;left:0;right:0;top:0;padding:28px 32px 72px;background:linear-gradient(rgba(0,0,0,.78),transparent);font-size:28px;font-weight:600;line-height:1.25;pointer-events:none">Vitrine × Meshy · 拍照生成</div></div>
+<div style="grid-column:span 3;position:relative;border-radius:20px;overflow:hidden;background:#000;min-height:0"><img src="media/chinajoy.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:72px 32px 28px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:28px;font-weight:600;line-height:1.25;pointer-events:none">ChinaJoy 2026</div></div><div style="grid-column:span 3;position:relative;border-radius:20px;overflow:hidden;background:#000;min-height:0"><video src="media/orbpet-glasses.mp4" data-full="media/orbpet-glasses.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video><div style="position:absolute;left:0;right:0;bottom:0;padding:72px 32px 28px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:28px;font-weight:600;line-height:1.25;pointer-events:none">OrbPet · Godot</div></div><div style="grid-column:span 3;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0"><div style="font-size:72px;line-height:1.1;font-family:SF,PF;color:var(--ink);white-space:nowrap">15</div><div style="font-size:24px;line-height:1.4;color:var(--mute)">条 Orb 动画<br>OS 新手教学语音</div></div><div style="grid-column:span 3;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0"><div style="font-size:72px;line-height:1.1;font-family:SF,PF;color:var(--ink);white-space:nowrap">2 h</div><div style="font-size:24px;line-height:1.4;color:var(--mute)">团队知识分享<br>用 AI 做角色</div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num">10</div>
+  <aside class="notes">另外几项，S2D 是 AI 眼镜加戒指的交互原型，头控选择、戒指确认。OS 新手教学 做中英文旁白。做了一场 2 小时的团队知识分享，讲在 Unity 里用 AI 做一个角色。用 Godot 加 OpenXR 在颈环上跑通验证。写了 3 份专利交底书。ChinaJoy 在骁龙展台做了现场支持。最后是 Vitrine 和 Meshy 的拍照生成，在眼镜里拍一张照片，生成的模型直接出现在眼镜里。</aside>
+</section>
+
+<!-- 12b OKR 对照 -->
+<section class="slide" style="--measure:#6ee7b7;--judge:#7cc4ff;--speed:#ffb547;--team:#c4a1ff">
+  <div class="kicker">对照 · 2026 个人 OKR（09-07 提交版）</div>
+  <h2>17 个 KR 完成情况</h2>
+  <div class="okr"><div class="okn">O1 · Demo 量产<span>30%</span></div><div class="okc" style="--c:var(--speed)"><div class="okk"><b>KR1</b><em>部分</em></div><div class="okt">≥4 款游戏 / 应用，≥2 款上架</div></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR2</b><em>达成</em></div><div class="okt">AI 打通角色资产全流程</div></div><div class="okc" style="--c:var(--speed)"><div class="okk"><b>KR3</b><em>部分</em></div><div class="okt">长线玩法 + AI 辅助测试</div></div><div class="okc" style="--c:var(--speed)"><div class="okk"><b>KR4</b><em>部分</em></div><div class="okt">颈环性能边界文档</div></div><div class="okn">O2 · 跨平台 Model Viewer<span>20%</span></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR1</b><em>达成</em></div><div class="okt">调研与立项文档</div></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR2</b><em>达成</em></div><div class="okt">覆盖 ≥3 款建模软件</div></div><div class="okc" style="--c:var(--team)"><div class="okk"><b>KR3</b><em>调整</em></div><div class="okt">PC + 颈环双端，本地读常见格式</div></div><div class="okc" style="--c:#cfd6de"><div class="okk"><b>额外</b></div><div class="okt">Vitrine 网页版</div></div><div class="okn">O3 · AI 眼镜 + 戒指<span>20%</span></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR1</b><em>达成</em></div><div class="okt">3DoF 系统界面原型</div></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR2</b><em>达成</em></div><div class="okt">接入戒指 SDK，定版手势</div></div><div class="okc" style="--c:var(--speed)"><div class="okk"><b>KR3</b><em>部分</em></div><div class="okt">多套戒指模式对比评估</div></div><div class="okc" style="--c:#cfd6de"><div class="okk"><b>额外</b></div><div class="okt">专利与论文</div></div><div class="okn">O4 · OpenXR 生态<span>15%</span></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR1</b><em>达成</em></div><div class="okt">runtime 首批真机验证</div></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR2</b><em>达成</em></div><div class="okt">Godot 接 OpenXR</div></div><div class="okc" style="--c:var(--judge)"><div class="okk"><b>KR3</b><em>超出</em></div><div class="okt">PC 浏览器打开网页即进 XR</div></div><div class="okc" style="--c:#cfd6de"><div class="okk"><b>额外</b></div><div class="okt">桌面空间</div></div><div class="okn">O5 · AI native<span>15%</span></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR1</b><em>达成</em></div><div class="okt">Unity CLI skill 开源维护</div></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR2</b><em>达成</em></div><div class="okt">demo 自动验证管线</div></div><div class="okc" style="--c:var(--measure)"><div class="okk"><b>KR3</b><em>达成</em></div><div class="okt">skill 与 wiki 沉淀</div></div><div class="okc" style="--c:var(--speed)"><div class="okk"><b>KR4</b><em>部分</em></div><div class="okt">知识分享，每次成文</div></div></div>
+  <div style="display:flex;gap:26px;align-items:center;margin-top:16px;font-size:20px">
+    <span style="color:var(--measure)">■ 达成 10</span><span style="color:var(--judge)">■ 超出 1</span><span style="color:var(--speed)">■ 部分 5</span><span style="color:var(--team)">■ 调整 1</span><span style="color:#cfd6de">■ 额外 3</span>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">对照 9 月提交的个人 OKR，十七个 KR 里达成 10 个、超出 1 个、部分完成 5 个。超出的是 Web 插件，并进了 Liquid。OKR 之外最大的一项是桌面空间， 下一阶段重点提升两项能力，提高把原型打磨成可发布产品的能力，目前 demo 的视觉和设计完成度还不足以直接发布。需要进一步提高对整体风格、布局、字体、材质、动效和交互反馈的判断。目前 prototype 的性能优化和工程质量仍有明显不足，需要加强对软件运行机制的理解。尤其要理解渲染和数据流、CPU／GPU 开销、内存与显存使用，以及模块之间的关系</aside>
+</section>
+
+
+<!-- 11 下一步 · 产品 -->
+<section data-original-page="36" class="slide">
+  <div class="kicker">下一步 · 产品</div>
+  <h2>产品计划</h2>
+  <div class="row" style="margin-top:24px;gap:32px;margin-bottom:36px">
+    <div class="col" style="flex:.85;justify-content:center;padding:36px;border:1px solid #46515f;border-radius:24px;background:var(--panel)">
+      <div class="sec" style="color:var(--acc);margin-bottom:24px">12 月 – 1 月</div>
+      <ul class="l" style="gap:24px">
+        <li>Vitrine 完善并发布</li>
+        <li>桌面空间功能并入新 SpaceWalker</li>
+        <li>Web 插件功能随 Liquid 更新</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.2">
+      <div class="card" style="flex:1;padding:26px 30px;gap:8px">
+        <div style="font-size:34px;font-weight:600">新方向 · 多人同看 Vitrine</div>
+        <div style="font-size:24px;color:var(--mute);line-height:1.5">另两人用手机看同一个模型，用于设计评审</div>
+        <div class="media" style="flex:1;min-height:0;margin-top:16px"><video src="media/sim-multiview-3rd.mp4" muted loop playsinline></video><div class="cap">主机改模型，三个人看到同一个</div></div>
+        <div style="font-size:24px;line-height:1.5;margin-top:16px"><span style="color:var(--acc);font-weight:600;margin-right:14px">用到的技术</span>手机定位 · 坐标对齐 · 第三视角推流 · 局域网同步</div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:20px;padding:5px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mute)">ARKit</span>
+          <span style="font-size:20px;padding:5px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mute)">ARCore</span>
+          <span style="font-size:20px;padding:5px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mute)">WebXR AR</span>
+          <span style="font-size:20px;padding:5px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mute)">WebRTC</span>
+          <span style="font-size:20px;padding:5px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mute)">OpenXR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">下一阶段的规划，新方向是多人同看 Vitrine：一台电脑加眼镜当主机操作模型，另外两人用手机连眼镜，走动着从各自位置看同一个模型，适合设计评审。实现上手机用 ARCore 或 ARKit 定位；扫同一个 Marker 让手机和眼镜共用原点；手机上的画面由 runtime 按手机位姿渲染第三视角再推流，可以复用 Liquid 现有的 第三视角录制</aside>
+</section>
+
+<!-- 11d 研究 · 为什么投 -->
+
+
+<!-- 11b 下一步 · 研究 -->
+<section data-original-page="38" class="slide" style="--acc:var(--judge)" data-fr="each .papers>.card | .conf">
+  <div class="kicker">下一步 · 研究</div>
+  <h2>从产品实践到两篇论文</h2><div class="research-summary"><p><b>公司价值</b>让产品接受同行评审，并带到会场试用。</p><p><b>行业参照</b>Sightful、Meta、Google 等持续发表交互研究。</p><p><b>投稿路径</b>先投海报，再扩展全文与现场演示。</p></div>
+  <div class="papers" style="display:flex;gap:32px;margin-top:24px"><div class="card" style="flex:1;padding:30px 36px;gap:24px"><div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><div style="font-size:34px;font-weight:600">① 不摘眼镜开发 XR 网页</div><span class="pill">来自 Web 插件</span></div><div style="display:grid;grid-template-columns:118px 1fr;row-gap:12px;font-size:24px;line-height:1.4;padding-top:18px;border-top:1px solid var(--line)"><div style="color:var(--dim);font-weight:600">投稿</div><div>CHI 2027 海报 <span class="pill">01-21</span> → UIST 2027 全文 <span class="pill">04-07</span></div></div></div><div class="card" style="flex:1;padding:30px 36px;gap:24px"><div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><div style="font-size:34px;font-weight:600">② 建模时常开的立体视图</div><span class="pill">来自 Vitrine</span></div><div style="display:grid;grid-template-columns:118px 1fr;row-gap:12px;font-size:24px;line-height:1.4;padding-top:18px;border-top:1px solid var(--line)"><div style="color:var(--dim);font-weight:600">投稿</div><div>CHI 2027 海报 <span class="pill">01-21</span> → CHI 2028 全文</div></div></div></div>
+  <div class="conf" style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:24px;margin-bottom:40px"><div style="display:flex;justify-content:space-between;align-items:baseline;font-size:24px;color:var(--mute);margin-bottom:12px"><span>目标会议</span><span>共同前提：先打通伦理审批，再采人类数据</span></div><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:24px"><div style="border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0"><img src="media/conf-chi2027.png" alt="" style="width:100%;flex:1;min-height:0;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="font-size:24px;font-weight:600;white-space:nowrap">CHI<span style="font-weight:400;color:var(--acc);margin-left:10px;font-size:20px">CCF A</span></div><div style="font-size:20px;color:var(--mute);white-space:nowrap;margin-top:2px">海报 01-21 截稿 · 匹兹堡</div></div></div><div style="border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0"><img src="media/conf-uist2027.png" alt="" style="width:100%;flex:1;min-height:0;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="font-size:24px;font-weight:600;white-space:nowrap">UIST<span style="font-weight:400;color:var(--acc);margin-left:10px;font-size:20px">CCF A</span></div><div style="font-size:20px;color:var(--mute);white-space:nowrap;margin-top:2px">04-07 截稿 · 维也纳</div></div></div><div style="border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0"><img src="media/conf-ieeevr2027.png" alt="" style="width:100%;flex:1;min-height:0;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="font-size:24px;font-weight:600;white-space:nowrap">IEEE VR<span style="font-weight:400;color:var(--acc);margin-left:10px;font-size:20px">CCF A</span></div><div style="font-size:20px;color:var(--mute);white-space:nowrap;margin-top:2px">2027 已截稿 · 墨尔本</div></div></div><div style="border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0"><img src="media/conf-ismar2027.png" alt="" style="width:100%;flex:1;min-height:0;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="font-size:24px;font-weight:600;white-space:nowrap">ISMAR<span style="font-weight:400;color:var(--acc);margin-left:10px;font-size:20px">CCF B</span></div><div style="font-size:20px;color:var(--mute);white-space:nowrap;margin-top:2px">截稿待公布 · 神户</div></div></div><div style="border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0"><img src="media/conf-dis2027.png" alt="" style="width:100%;flex:1;min-height:0;object-fit:cover;display:block"><div style="padding:12px 16px 14px"><div style="font-size:24px;font-weight:600;white-space:nowrap">DIS<span style="font-weight:400;color:var(--acc);margin-left:10px;font-size:20px">CCF C</span></div><div style="font-size:20px;color:var(--mute);white-space:nowrap;margin-top:2px">01-18 截稿 · 斯德哥尔摩</div></div></div></div></div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">计划写两篇，都从产品里来。第一篇是不摘眼镜开发 XR 网页：Web 插件让开发者改完代码不用摘眼镜就能看到结果，要研究的是省掉戴摘之后，迭代方式有什么变化。〔点一下〕第二篇是建模软件旁边一直开着一个立体的模型视图，要研究设计师什么时候看它、看什么。〔再点一下〕下面是目标会议两篇的共同前提是先打通伦理审批，再采人类数据。</aside>
+</section>
+
+<!-- 11c 学习计划 ①（技术能力） -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">下一步 · 我的学习计划 1 / 2</div>
+  <h2>学习计划：技术能力</h2>
+  <div class="rm rm2 rmx">
+<div class="rml"><i style="background:#e5533d"></i>交互工程</div><div class="rmc now" style="--lc:#e5533d"><span><em>输入滤波 ·</em> <em>延迟测量</em></span></div><div class="rmc" style="--lc:#e5533d"><span><em>Fitts ·</em> <em>射线指向 ·</em> <em>手势状态机</em></span></div><div class="rmc" style="--lc:#e5533d"><span><em>弹簧动画 ·</em> <em>预测 ·</em> <em>多人同步</em></span></div><div class="rmc" style="--lc:#e5533d"><span><em>交互引擎判断</em></span></div>
+<div class="rml"><i style="background:var(--team)"></i>图形</div><div class="rmc now" style="--lc:var(--team)"><span><em>捕获 ·</em> <em>DXGI ·</em> <em>PIX</em></span></div><div class="rmc" style="--lc:var(--team)"><span><em>D3D12 ·</em> <em>HLSL ·</em> <em>合成层</em></span></div><div class="rmc" style="--lc:var(--team)"><span><em>渲染 ·</em> <em>泼溅 ·</em> <em>2D 转 3D</em></span></div><div class="rmc" style="--lc:var(--team)"><span><em>渲染判断</em></span></div>
+<div class="rml"><i style="background:#9fb3c8"></i>软件设计</div><div class="rmc now" style="--lc:#9fb3c8"><span><em>深模块 ·</em> <em>复核清单</em></span></div><div class="rmc" style="--lc:#9fb3c8"><span><em>APOSD ·</em> <em>找 bug 训练</em></span></div><div class="rmc" style="--lc:#9fb3c8"><span><em>对外级 API</em></span></div><div class="rmc" style="--lc:#9fb3c8"><span><em>接口规范</em></span></div>
+<div class="rml"><i style="background:#8b8bff"></i>AI 工程</div><div class="rmc now" style="--lc:#8b8bff"><span><em>研究→计划→实现 ·</em> <em>CLAUDE.md</em></span></div><div class="rmc" style="--lc:#8b8bff"><span><em>spec 驱动 ·</em> <em>自动评测</em></span></div><div class="rmc" style="--lc:#8b8bff"><span><em>多 agent ·</em> <em>MCP</em></span></div><div class="rmc" style="--lc:#8b8bff"><span><em>AI 流水线</em></span></div>
+</div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">最后是我给自己定的学习计划，分两页。横向是四个阶段，现在在阶段 0，PC 首版；阶段按完成标志推进，不按日期。第一页是技术四条线：交互工程、图形、软件设计、AI 工程。技术上的目标是能复核 AI 写的代码，能读懂、能预测、能挑错，不要求全部自己从头写。第一课 One Euro 输入滤波已经学完，整理了 AI 最容易写错的 4 个地方，做成复核清单。</aside>
+</section>
+
+<!-- 11c 学习计划 ②（空间交互与产品） -->
+<section class="slide" style="--acc:var(--judge)">
+  <div class="kicker">下一步 · 我的学习计划 2 / 2</div>
+  <h2>学习计划：空间交互与产品</h2>
+  <div class="rm rm2 rmx">
+<div class="rml"><i style="background:var(--judge)"></i>空间交互</div><div class="rmc now" style="--lc:var(--judge)"><span><em>拖拽 ·</em> <em>鼠标交互规范</em></span></div><div class="rmc" style="--lc:var(--judge)"><span><em>交互组件库 ·</em> <em>规范 v1</em></span></div><div class="rmc" style="--lc:var(--judge)"><span><em>多人共享交互</em></span></div><div class="rmc" style="--lc:var(--judge)"><span><em>对外交互规范</em></span></div>
+<div class="rml"><i style="background:var(--measure)"></i>产品</div><div class="rmc now" style="--lc:var(--measure)"><span><em>用户流程 ·</em> <em>范围 ·</em> <em>试用</em></span></div><div class="rmc" style="--lc:var(--measure)"><span><em>指标验收 ·</em> <em>PRD</em></span></div><div class="rmc" style="--lc:var(--measure)"><span><em>竞品 ·</em> <em>路线规划</em></span></div><div class="rmc" style="--lc:var(--measure)"><span><em>产品方向</em></span></div>
+<div class="rml"><i style="background:var(--speed)"></i>论文</div><div class="rmc now" style="--lc:var(--speed)"><span><em>选题 ·</em> <em>伦理 ·</em> <em>实验设计</em></span></div><div class="rmc" style="--lc:var(--speed)"><span><em>CHI 海报 ·</em> <em>预实验</em></span></div><div class="rmc" style="--lc:var(--speed)"><span><em>主投全文</em></span></div><div class="rmc" style="--lc:var(--speed)"><span><em>每年 2 篇</em></span></div>
+<div class="rml"><i style="background:#c9762b"></i>英语</div><div class="rmc now" style="--lc:#c9762b"><span><em>英文论文阅读</em></span></div><div class="rmc" style="--lc:#c9762b"><span><em>英文作品集 ·</em> <em>项目讲述</em></span></div><div class="rmc" style="--lc:#c9762b"><span><em>会议英文演讲</em></span></div><div class="rmc" style="--lc:#c9762b"><span><em>英文面试</em></span></div>
+</div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt=""><div class="num"></div>
+  <aside class="notes">第二页是设计、产品和研究四条线：空间交互、产品、论文、英语。每个阶段有完成标志：阶段 0 是首版发布、有指标基线、有用户反馈；之后是把 Demo 沉淀成框架、产生平台影响，最终目标是能负责空间交互。时间分配是交付六成、学习一成半、研究两成半，同一时间只有一条主线、一个项目、一篇论文。</aside>
+</section>
+
+
+<!-- 结束页 -->
+<section class="slide" style="justify-content:center" data-nobar>
+  <video src="media/cover-walkout.mp4" muted loop playsinline style="position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;opacity:.8;mask-image:linear-gradient(90deg,transparent,#000 40%)"></video>
+  <div style="position:relative;max-width:1000px">
+    <div class="kicker">把交互想法做成产品</div>
+    <div style="display:flex;flex-direction:column;gap:44px;margin-top:40px">
+      <div style="display:flex;align-items:center;gap:28px"><img src="media/logo-webspace.png" alt="" style="width:72px;height:72px;border-radius:22%;flex:none"><div><div style="font-size:34px;font-weight:600;line-height:1.25">Web 插件</div><div style="font-size:24px;color:var(--mute);margin-top:6px">已并入 Liquid PC Beta</div></div></div>
+      <div style="display:flex;align-items:center;gap:28px"><img src="media/logo-ds.png" alt="" style="width:72px;height:72px;border-radius:22%;flex:none"><div><div style="font-size:34px;font-weight:600;line-height:1.25">桌面空间</div><div style="font-size:24px;color:var(--mute);margin-top:6px">眼镜内全程 90 fps</div></div></div>
+      <div style="display:flex;align-items:center;gap:28px"><img src="media/logo-vitrine.png" alt="" style="width:72px;height:72px;border-radius:22%;flex:none"><div><div style="font-size:34px;font-weight:600;line-height:1.25">Vitrine</div><div style="font-size:24px;color:var(--mute);margin-top:6px">接入 Rhino、Grasshopper、Blender</div></div></div>
+    </div>
+    <h1 style="font-size:72px;margin-top:88px">谢谢，请各位提问</h1>
+    <div style="margin-top:24px;font-size:28px;color:var(--mute)">赵子锐 · XR 交互工程师 · VITURE Unity 团队</div>
+  </div>
+  <img class="logo" src="media/viture-wordmark-white.png" alt="VITURE">
+  <aside class="notes">最后回到开头这句话：把交互想法做成产品。我的汇报到这里，谢谢各位，请各位提问。</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<script>
+// 图片加载失败时自动重试两次（一次开很多视频时，个别图片请求会被挤掉）
+document.querySelectorAll('img').forEach(im=>{const u=im.getAttribute('src');let n=0;const again=()=>{if(n<2){n++;setTimeout(()=>{im.src=u+'?r='+n},600*n)}};im.addEventListener('error',again);if(im.complete&&im.naturalWidth===0)again()});
+</script>
+<script>
+const S=[...document.querySelectorAll('.slide')], stage=document.getElementById('stage'), notes=document.getElementById('notes');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='center'}
+// 逐步出现：section 上写 data-fr="步骤1 | 步骤2"；每步是一个选择器，匹配到的一起出现；「each 选择器」= 每个匹配各占一步，第一个一开始就在
+S.forEach(s=>{const d=s.dataset.fr;if(!d)return;let k=0;d.split('|').forEach(p=>{p=p.trim();if(p.startsWith('each ')){[...s.querySelectorAll(p.slice(5))].slice(1).forEach(e=>{e.classList.add('fr');e.dataset.step=++k})}else{++k;s.querySelectorAll(p).forEach(e=>{e.classList.add('fr');e.dataset.step=k})}});s._steps=k});
+function setFr(s){s.querySelectorAll('.fr').forEach(e=>{const on=+e.dataset.step<=(s._cur||0);if(on&&!e.classList.contains('vis'))e.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});e.classList.toggle('vis',on)})}
+function step(d){const s=S[i];if(d>0){if((s._steps||0)>(s._cur||0)){s._cur=(s._cur||0)+1;setFr(s)}else show(i+1)}else{if((s._cur||0)>0){s._cur--;setFr(s)}else show(i-1,true)}}
+function show(n,all){const L=S.length-(window._hp?2:0);i=n<0?L-1:n>=S.length?0:n>=L?L-1:n;S[i]._cur=all?(S[i]._steps||0):0;setFr(S[i]);S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.querySelectorAll('video').forEach(v=>{if(j===i){v.currentTime=0;v.play().catch(()=>{})}else v.pause()})});const a=S[i].querySelector('aside.notes');notes.textContent=a?a.textContent:'';history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){step(1);e.preventDefault()}else if(['ArrowLeft','PageUp'].includes(e.key))step(-1);else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');else if(e.key==='h'||e.key==='H')hpToggle();else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+stage.addEventListener('click',e=>{if(e.target.tagName!=='VIDEO')step(e.clientX>innerWidth/2?1:-1)});
+addEventListener('resize',fit);fit();
+// 进度条：15 秒以上的视频在画面底边加一条，跟着播放走
+document.querySelectorAll('video').forEach(v=>{const h=v.parentElement;if(getComputedStyle(h).position==='static')h.style.position='relative';const b=document.createElement('div');b.className='vprog';const f=document.createElement('i');b.appendChild(f);h.appendChild(b);const p=document.createElement('div');p.className='vpause';h.appendChild(p);v.style.cursor='pointer';(function tick(){if(v.duration)f.style.width=(v.currentTime/v.duration*100)+'%';requestAnimationFrame(tick)})();v.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});v.addEventListener('pause',()=>h.classList.add('vpaused'));v.addEventListener('play',()=>h.classList.remove('vpaused'));const seek=e=>{const r=b.getBoundingClientRect();if(v.duration)v.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*v.duration*0.999};b.addEventListener('click',e=>e.stopPropagation());b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);b._d=1;b._was=!v.paused;v.pause();seek(e);e.preventDefault()});b.addEventListener('pointermove',e=>{if(b._d)seek(e)});const up=()=>{if(!b._d)return;b._d=0;if(b._was)v.play().catch(()=>{})};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
+S.forEach((s,j)=>{const n=s.querySelector('.num');if(n)n.textContent=String(j+1).padStart(2,'0')});
+const hpBtn=document.getElementById('hp');function hpSet(v){window._hp=v;hpBtn.classList.toggle('off',v);hpBtn.textContent=v?'显示学习计划':'隐藏学习计划';try{localStorage.setItem('hidePlan',v?'1':'')}catch(e){}if(typeof i==='number'&&i>=S.length-2&&v)show(S.length-3,true)}
+function hpToggle(){hpSet(!window._hp)}hpBtn.addEventListener('click',e=>{e.stopPropagation();hpToggle();hpBtn.blur()});try{window._hp=!!localStorage.getItem('hidePlan')}catch(e){}hpBtn.classList.toggle('off',!!window._hp);hpBtn.textContent=window._hp?'显示学习计划':'隐藏学习计划';
+// project map
+// [lane, name, start, end, commits, row]
+const P=[
+ ['prod','Vitrine 程序版 + 网页版','08-24','12-02','161',0],
+ ['prod','Web 插件 + Liquid 集成','09-09','12-02','357',1],
+ ['prod','桌面空间','10-28','12-02','381',2],
+ ['other','S2D 眼镜 + 戒指','07-06','08-27','',0],
+ ['other','Onboarding Orb','09-08','09-24','',0],
+ ['other','unity-cli-skill','08-05','08-18','7',1],
+ ['other','Onboarding 语音','09-15','11-20','',1],
+ ['other','OrbPet','08-12','10-14','36',2],
+ ['game','Skyvine','07-21','10-13','42',0],
+ ['game','Hand Portal','08-19','08-24','21',1],
+ ['game','飞斧消消乐','10-09','10-13','',1],
+ ['game','星轨对决','11-16','12-02','200',1],
+ ['game','观星炉','08-31','09-20','60',2],
+ ['game','像素村落','10-20','11-17','699',3],
+ ['game','霓虹雷霆','11-11','11-13','',0],
+ ['game','掌心气象台','11-17','11-22','',2],
+];
+const t0=new Date('2026-07-01'),t1=new Date('2026-12-10'),span=t1-t0;
+const x=d=>(new Date('2026-'+d)-t0)/span*100;
+const map=document.getElementById('map');
+const lanes={prod:{y:40,name:'产品线',rh:75},other:{y:292,name:'其他项目',rh:37},game:{y:432,name:'小游戏',rh:37}};
+let html='';
+['07','08','09','10','11','12'].forEach(m=>{html+=`<div class="month" style="left:calc(220px + (100% - 220px) * ${x(m+'-01')/100})">${+m} 月</div>`});
+const FRS={prod:0,game:1,other:2},frc=k=>FRS[k]?' fr fro" data-step="'+FRS[k]:'';
+for(const k in lanes){const L=lanes[k];html+=`<div class="lname${frc(k)}" style="top:${L.y+8}px">${L.name}</div><div class="lane${frc(k)}" style="top:${L.y}px"></div>`}
+P.forEach(([k,n,a,b,c,row])=>{const L=lanes[k];const big=k==='prod';const y=L.y+16+row*L.rh;
+ let l=x(a),w=Math.max(x(b)-l,0);
+ html+=`<div class="bar ${big?'big3':''} b-${k}${frc(k)}" style="--l:${l};top:${y}px;left:calc(220px + (100% - 220px) * ${l/100});min-width:calc((100% - 220px) * ${w/100})">${n}${c?`<span>${c}</span>`:''}</div>`});
+map.innerHTML=html;
+map.closest('.slide')._steps=2;
+show(i);
+</script>
+<div id="lb"><video controls playsinline></video><div class="x">Esc 或点击空白处关闭</div></div>
+<script>
+(function(){
+  const lb=document.getElementById('lb'),lv=lb.querySelector('video');let src=null;
+  const close=()=>{lb.classList.remove('on');lv.pause();lv.removeAttribute('src');lv.load();if(src)src.play().catch(()=>{});src=null};
+  document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest('video[data-full]');if(!v)return;e.stopImmediatePropagation();e.preventDefault();src=v;v.pause();lv.src=v.dataset.full;lb.classList.add('on');lv.play().catch(()=>{})},true);
+  lb.addEventListener('click',e=>{e.stopPropagation();if(e.target!==lv)close()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;e.stopImmediatePropagation();if(e.key==='Escape'){close();e.preventDefault()}else if(e.key===' '){lv.paused?lv.play():lv.pause();e.preventDefault()}},true);
+})();
+</script>
+</body>
+</html>
